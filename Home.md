@@ -76,6 +76,6 @@ To re-establish an optimal balance, the photographer or the automated camera sys
 * Increasing the aperture f-number by 2 stops (av' = $av + 2$).
 * Reducing the exposure duration by 2 stops ($tv' = tv - 2$).
 * Reducing the ISO speed by 2 stops ($sv' = sv - 2$).
-* Reducing the shutter speed and film speed by 1 stop ($tv' = tv - 1$ and $sv' = sv - 1$).
+* Reducing the shutter speed and ISO speed by 1 stop ($tv' = tv - 1$ and $sv' = sv - 1$).
 
 Any combination of manual adjustments that yields a net reduction of 2 f-stops across the system successfully restores mathematically optimal light value conditions for the photograph.
