@@ -50,7 +50,7 @@ $$LV_{\text{cam}} = av - tv - sv$$
 
 ### Practical Implications
 
-This linear relationship simplifies manual exposure math immensely. For example: If you increase the aperture f-number by one full f-stop from $N$ to $1.4N$, the Aperture Value increases from $av$ to $av' = av + 1$. This structural change subsequently raises the overall camera light value from $LV_{\text{cam}}$ to $LV'_{\text{cam}}$ = $LV_{\text{cam}} + 1$. 
+This linear relationship simplifies manual exposure math immensely. For example: If you increase the aperture f-number by one full f-stop from $N$ to $1.4N$, the Aperture Value increases from $av$ to $av' = av + 1$. This structural change subsequently raises the overall camera light value from $LV_{\text{cam}}$ to $LV'_{\text{cam}} = LV_{\text{cam}} + 1$. 
 
 In practical terms, the camera is now configured for an ambient brightness environment that is one full f-stop brighter than reality. If left uncorrected, the resulting image would turn out underexposed. 
 
