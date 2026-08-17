@@ -1,4 +1,3 @@
-Welcome to the exposure-value-to-light-value wiki!
 # Demystifying the APEX System: The Transition from Exposure Value to Modern Light Value
 
 # Camera Settings and the Exposure Triangle
