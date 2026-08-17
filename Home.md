@@ -6,7 +6,7 @@
 
 For optimal exposure, modern cameras provide three adjustable parameters: the aperture f-number ($N$), the exposure time or shutter speed ($t$), and the ISO speed ($S$, ISO arithmetic speed / film speed).
 
-Using the reflected-light meter calibration constant $K$ and the luminance $L$, the equilibrium condition for optimal camera settings under a given ambient brightness $L$ and a given film speed $S$ is defined as:
+Using the reflected-light meter calibration constant $K$ and the luminance $L$, the equilibrium condition for optimal camera settings under a given ambient brightness $L$ and a given ISO speed $S$ is defined as:
 
 $$\frac{N^2}{t} = \frac{S}{K} \cdot L \quad (1)$$
 
@@ -40,7 +40,7 @@ $$LV_{\text{cam}} = LV_{\text{ext}}$$
 
 ## Additive APEX Components and Exposure Compensation
 
-If we now explicitly define the Aperture Value ($av$), Time Value ($tv$), and Speed Value or Sensitivity Value ($sv$) as follows:
+If we now explicitly define the Aperture Value ($av$), Time Value ($tv$), and Speed Value ($sv$) as follows:
 
 $$av = \log_2(N^2)$$
 $$tv = \log_2(t)$$
@@ -56,9 +56,9 @@ This linear relationship simplifies manual light value math immensely. For examp
 
 In practical terms, the camera is now configured for an ambient brightness environment that is one full f-stop brighter than reality. If left uncorrected, the resulting image would turn out underexposed. 
 
-To counteract this shift and maintain a constant camera light value, you must increase either the shutter speed duration or the sensor sensitivity by exactly one full f-stop. This means adjusting time from $t$ to $2t$ or sensitivity from $S$ to $2S$. 
+To counteract this shift and maintain a constant camera light value, you must increase either the exposure duration or the ISO speed by exactly one full f-stop. This means adjusting time from $t$ to $2t$ or ISO speed from $S$ to $2S$. 
 
-Doing so increases the Time Value or Speed Value accordingly by one full f-stop (from $tv$ to $tv' = tv + 1$ or from $sv$ to $sv' = sv + 1$). The absolute sum of the equation remains perfectly constant, and the exposure stays mathematically optimal. This balance can be written, e.g. as compensation via film speed (meaning $tv' = tv$ and $sv'= sv+1$ ):
+Doing so increases the Time Value or Speed Value accordingly by one full f-stop (from $tv$ to $tv' = tv + 1$ or from $sv$ to $sv' = sv + 1$). The absolute sum of the equation remains perfectly constant, and the light value stays mathematically optimal. This balance can be written, e.g. as compensation via ISO speed (meaning $tv' = tv$ and $sv'= sv+1$ ):
 
 $$LV' = av' - tv' - sv' = (av + 1) - tv - (sv + 1) = av - tv - sv = LV$$ 
 
@@ -75,7 +75,7 @@ If the digital "exposure" indicator ($\Delta LV$) shows a positive deviation fro
 To re-establish an optimal balance, the photographer or the automated camera system must apply a collective reduction of 2 full f-stops. This can be achieved by:
 * Increasing the aperture f-number by 2 stops (av' = $av + 2$).
 * Reducing the exposure duration by 2 stops ($tv' = tv - 2$).
-* Reducing the film speed by 2 stops ($sv' = sv - 2$).
+* Reducing the ISO speed by 2 stops ($sv' = sv - 2$).
 * Reducing the shutter speed and film speed by 1 stop ($tv' = tv - 1$ and $sv' = sv - 1$).
 
-Any combination of manual adjustments that yields a net reduction of 2 f-stops across the system successfully restores mathematically optimal exposure conditions for the photograph.
+Any combination of manual adjustments that yields a net reduction of 2 f-stops across the system successfully restores mathematically optimal light value conditions for the photograph.
