@@ -58,7 +58,7 @@ In practical terms, the camera is now configured for an ambient brightness envir
 
 To counteract this shift and maintain a constant camera light value, you must increase either the shutter speed duration or the sensor sensitivity by exactly one full f-stop. This means adjusting time from $t$ to $2t$ or sensitivity from $S$ to $2S$. 
 
-Doing so increases the Time Value or Speed Value accordingly by one full f-stop (from $tv$ to $tv' = tv + 1$ or from $sv$ to $sv' = sv + 1$). The absolute sum of the equation remains perfectly constant, and the exposure stays mathematically optimal. This balance can be written, e.g. as compensation via film speed (meaning tv' = tv):
+Doing so increases the Time Value or Speed Value accordingly by one full f-stop (from $tv$ to $tv' = tv + 1$ or from $sv$ to $sv' = sv + 1$). The absolute sum of the equation remains perfectly constant, and the exposure stays mathematically optimal. This balance can be written, e.g. as compensation via film speed (meaning sv' = sv):
 
 $$LV' = av' - tv' - sv' = (av + 1) - tv - (sv + 1) = av - tv - sv = LV$$ 
 
