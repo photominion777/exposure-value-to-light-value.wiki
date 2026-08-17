@@ -79,3 +79,7 @@ To re-establish an optimal balance, the photographer or the automated camera sys
 * Reducing the shutter speed and ISO speed by 1 stop ($tv' = tv - 1$ and $sv' = sv - 1$).
 
 Any combination of manual adjustments that yields a net reduction of 2 f-stops across the system successfully restores mathematically optimal light value conditions for the photograph.
+
+---
+### License & Citation
+This analytical framework and all mathematical derivations are open-source and dual-licensed under the terms of the **[MIT License](https://github.com)**. Any commercial or academic reuse of these equations and documentation must credit **photominion777** and link back to this repository.
