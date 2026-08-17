@@ -4,7 +4,7 @@
 
 ## Camera Settings and the Exposure Triangle
 
-For optimal exposure, modern cameras provide three adjustable parameters: the aperture f-number ($N$), the exposure time or shutter speed ($t$), and the sensor sensitivity ($S$, ISO arithmetic speed / film speed).
+For optimal exposure, modern cameras provide three adjustable parameters: the aperture f-number ($N$), the exposure time or shutter speed ($t$), and the ISO speed ($S$, ISO arithmetic speed / film speed).
 
 Using the reflected-light meter calibration constant $K$ and the luminance $L$, the equilibrium condition for optimal camera settings under a given ambient brightness $L$ and a given film speed $S$ is defined as:
 
