@@ -24,11 +24,11 @@ In modern digital workflows, the ISO speed has transitioned into a fully dynamic
 
 $$\frac{N^2}{t} \cdot \frac{K}{S} = L \quad (2)$$
 
-For practical application, the photographic industry normalizes this luminance value to an adjusted index $L_{\text{norm}}$:
+For practical application, the photographic industry normalizes this luminance value to $L_{\text{nor}}$:
 
-$$L_{\text{norm}} = L \cdot \frac{100}{K}$$
+$$L_{\text{nor}} = L \cdot \frac{100}{K}$$
 
-By doing so, we can define unified variables tailored directly to human visual perception, known as Light Values ($LV$). These are expressed as $LV_{\text{cam}} = \log_2\left(\frac{N^2}{t} \cdot \frac{100}{S}\right)$ and $LV_{\text{ext}} = \log_2(L_{\text{norm}})$. 
+By doing so, we can define unified variables tailored directly to human visual perception, known as Light Values ($LV$). These are expressed as $LV_{\text{cam}} = \log_2\left(\frac{N^2}{t} \cdot \frac{100}{S}\right)$ and $LV_{\text{ext}} = \log_2(L_{\text{nor}})$. 
 
 Multiplying equation (2) by $\frac{100}{K}$ and applying a base-2 logarithm ($\log_2$) mathematically derives our modern optimal exposure balance:
 
