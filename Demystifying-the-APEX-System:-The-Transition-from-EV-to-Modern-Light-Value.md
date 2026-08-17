@@ -72,7 +72,7 @@ If the digital exposure indicator ($\Delta LV$) shows a positive deviation from 
 
 To re-establish an optimal balance, the photographer or the automated camera system must apply a collective reduction of 2 full f-stops. This can be achieved by:
 * Increasing the aperture f-number by 2 stops ($av + 2$).
-* Reducing the exposure duration by 2 stops ($tv - 2$).
-* Reducing the film speed sensitivity by 2 stops ($sv - 2$).
+* Increasing the exposure duration by 2 stops ($tv + 2$).
+* Increasing the film speed sensitivity by 2 stops ($sv + 2$).
 
 Any combination of manual adjustments that yields a net reduction of 2 f-stops across the system successfully restores mathematically optimal exposure conditions for the photograph.
