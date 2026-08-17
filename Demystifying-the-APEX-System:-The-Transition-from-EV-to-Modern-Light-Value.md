@@ -50,15 +50,15 @@ $$LV_{\text{cam}} = av - tv - sv$$
 
 ### Practical Implications
 
-This linear relationship simplifies manual exposure math immensely. For example: If you increase the aperture f-number by one full f-stop from $N$ to $1.4N$, the Aperture Value increases from $av$ to $av + 1$. This structural change subsequently raises the overall camera light value from $LV_{\text{cam}}$ to $LV_{\text{cam}} + 1$. 
+This linear relationship simplifies manual exposure math immensely. For example: If you increase the aperture f-number by one full f-stop from $N$ to $1.4N$, the Aperture Value increases from $av$ to $av' = av + 1$. This structural change subsequently raises the overall camera light value from $LV_{\text{cam}}$ to $LV_{\text{cam}} + 1$. 
 
 In practical terms, the camera is now configured for an ambient brightness environment that is one full f-stop brighter than reality. If left uncorrected, the resulting image would turn out underexposed. 
 
 To counteract this shift and maintain a constant camera light value, you must increase either the shutter speed duration or the sensor sensitivity by exactly one full f-stop. This means adjusting time from $t$ to $2t$ or sensitivity from $S$ to $2S$. 
 
-Doing so increases the Time Value or Speed Value accordingly by one full f-stop (from $tv$ to $tv + 1$ or from $sv$ to $sv + 1$). The absolute sum of the equation remains perfectly constant, and the exposure stays mathematically optimal. This balance can be written, e.g. as compensation via film speed:
+Doing so increases the Time Value or Speed Value accordingly by one full f-stop (from $tv$ to $tv' = tv + 1$ or from $sv$ to $sv' = sv + 1$). The absolute sum of the equation remains perfectly constant, and the exposure stays mathematically optimal. This balance can be written, e.g. as compensation via film speed (meaning tv' = tv):
 
-$$(av + 1) - tv - (sv + 1) = av - tv - sv$$
+$$av' + tv + sv' = (av + 1) - tv - (sv + 1) = av - tv - sv$$
 
 ### The Digital Light Meter
 
@@ -71,8 +71,8 @@ This delta is widely known to photographers as the Exposure Compensation Scale (
 If the digital exposure indicator ($\Delta LV$) shows a positive deviation from zero—for instance, a value of $+2$ f-stops—it mathematically signifies that the current configuration will yield an image that is 4 times overexposed ($2^2 = 4$). 
 
 To re-establish an optimal balance, the photographer or the automated camera system must apply a collective reduction of 2 full f-stops. This can be achieved by:
-* Increasing the aperture f-number by 2 stops ($av + 2$).
-* Reducing the exposure duration by 2 stops ($tv - 2$).
-* Reducing the film speed sensitivity by 2 stops ($sv - 2$).
+* Increasing the aperture f-number by 2 stops (av' = $av + 2$).
+* Reducing the exposure duration by 2 stops ($tv' = tv - 2$).
+* Reducing the film speed sensitivity by 2 stops ($sv' = sv - 2$).
 
 Any combination of manual adjustments that yields a net reduction of 2 f-stops across the system successfully restores mathematically optimal exposure conditions for the photograph.
