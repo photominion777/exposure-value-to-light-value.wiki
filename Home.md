@@ -60,7 +60,7 @@ To counteract this shift and maintain a constant camera light value, you must in
 
 Doing so increases the Time Value or Speed Value accordingly by one full f-stop (from $tv$ to $tv' = tv + 1$ or from $sv$ to $sv' = sv + 1$). The absolute sum of the equation remains perfectly constant, and the light value stays mathematically optimal. This balance can be written, e.g. as compensation via ISO speed (meaning $tv' = tv$ and $sv'= sv+1$ ):
 
-$$LV' = av' - tv' - sv' = (av + 1) - tv - (sv + 1) = av - tv - sv = LV$$ 
+$$LV_{\text{cam}}' = av' - tv' - sv' = (av + 1) - tv - (sv + 1) = av - tv - sv = LV_{\text{cam}}$$ 
 
 ### The Digital Light Meter
 
