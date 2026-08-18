@@ -32,7 +32,7 @@ $$L_{\text{nor}} = L \cdot \frac{100}{K}$$
 
 By doing so, we can define unified variables tailored directly to human visual perception, known as Light Values ($LV$). These are expressed as $LV_{\text{cam}} = \log_2\left(\frac{N^2}{t} \cdot \frac{100}{S}\right)$ and $LV_{\text{ext}} = \log_2(L_{\text{nor}})$. 
 
-Multiplying equation (2) by $\frac{100}{K}$ and applying a base-2 logarithm ($\log_2$) mathematically derives our modern optimal light value balance:
+Multiplying equation (3) by $\frac{100}{K}$ and applying a base-2 logarithm ($\log_2$) mathematically derives our modern optimal light value balance:
 
 $$LV_{\text{cam}} = LV_{\text{ext}} \quad (4)$$
 
