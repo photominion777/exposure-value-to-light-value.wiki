@@ -24,7 +24,7 @@ However, this conventional setup represents a historical legacy. Because of it, 
 
 > **The Paradigm Shift:** In 1960, film speed ($S$) was a rigid environmental constraint locked into the chemistry of a film roll. Today, digital ISO has transitioned into a fully dynamic internal system parameter calculated in real-time by the camera's processor. Shifting this variable to the left side of our optimization equation (1) isolates ambient luminance ($L$) as the only true external variable, flawlessly mapping the modern software logic of digital light meters.
 
-Shifting the variables yields the updated condition:
+Shifting the variable yields the updated condition:
 
 $$\frac{N^2}{t} \cdot \frac{K}{S} = L \quad (3)$$
 
