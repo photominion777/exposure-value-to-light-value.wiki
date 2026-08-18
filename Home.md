@@ -20,9 +20,9 @@ The Exposure Value of the camera must match the externally determined Exposure V
 
 $$EV_{\text{cam}} = EV_{\text{ext}}   \quad (2)$$
 
-However, this conventional setup represents a historical legacy. Because of it, one must always specify the corresponding Exposure Value at a fixed given ISO speed. 
+However, this conventional setup represents a historical legacy from 1960, when filmspeed $S$ was a rigid environmental constraint locked into the chemistry of a film roll. Because of it, one must always specify the corresponding Exposure Value at a fixed given ISO speed. 
 
-> **The Paradigm Shift:** In 1960, film speed ($S$) was a rigid environmental constraint locked into the chemistry of a film roll. Today, digital ISO has transitioned into a fully dynamic internal system parameter calculated in real-time by the camera's processor. Shifting this variable to the left side of our optimization equation (1) isolates ambient luminance ($L$) as the only true external variable, flawlessly mapping the modern software logic of digital light meters.
+> **The Paradigm Shift:** Today, digital ISO has transitioned into a fully dynamic internal system parameter calculated in real-time by the camera's processor. Shifting this variable to the left side of our optimization equation (1) isolates ambient luminance ($L$) as the only true external variable, flawlessly mapping the modern software logic of digital light meters.
 
 Shifting the variable yields the updated condition:
 
