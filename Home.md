@@ -18,13 +18,13 @@ Because light perception (much like sound perception) is processed logarithmical
 
 The Exposure Value of the camera must match the externally determined Exposure Value, meaning the optimal exposure condition simplifies to:
 
-$$EV_{\text{cam}} = EV_{\text{ext}}$$
+$$EV_{\text{cam}} = EV_{\text{ext}}   \quad (2)$$
 
 However, this conventional setup represents a historical legacy. Because of it, one must always specify the corresponding Exposure Value at a fixed given ISO speed. 
 
 In modern digital workflows, the ISO speed has transitioned into a fully dynamic, adjustable camera parameter. Therefore, it mathematically makes sense to shift this variable to the left side of our optimization equation. The only true external parameter dictated solely by the environment is the ambient luminance $L$ (brightness). Shifting the variables yields the updated condition:
 
-$$\frac{N^2}{t} \cdot \frac{K}{S} = L \quad (2)$$
+$$\frac{N^2}{t} \cdot \frac{K}{S} = L \quad (3)$$
 
 For practical application, the photographic industry normalizes this luminance value to $L_{\text{nor}}$:
 
@@ -34,7 +34,7 @@ By doing so, we can define unified variables tailored directly to human visual p
 
 Multiplying equation (2) by $\frac{100}{K}$ and applying a base-2 logarithm ($\log_2$) mathematically derives our modern optimal light value balance:
 
-$$LV_{\text{cam}} = LV_{\text{ext}}$$
+$$LV_{\text{cam}} = LV_{\text{ext}} \quad (4)$$
 
 ---
 
