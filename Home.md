@@ -48,7 +48,7 @@ $$sv = \log_2\left(\frac{S}{100}\right)$$
 
 The overall camera light value ($LV_{\text{cam}}$) gracefully decomposes additively into three distinct f-stop components:
 
-$$LV_{\text{cam}} = av - tv - sv$$
+$$LV_{\text{cam}} = av - tv - sv \quad (5)$$
 
 ### Practical Implications
 
@@ -66,7 +66,7 @@ $$LV' = av' - tv' - sv' = (av + 1) - tv - (sv + 1) = av - tv - sv = LV$$
 
 Many modern camera manufacturers have natively integrated this exact mathematical approach into their user interfaces. They display the precise deviation between light parameters as:
 
-$$\Delta LV = LV_{\text{ext}} - LV_{\text{cam}}$$
+$$\Delta LV = LV_{\text{ext}} - LV_{\text{cam}} \quad (6)$$
 
 This delta is widely known to photographers as the Exposure Compensation Scale (or exposure light meter). Crucially, this terminology represents another layer of the historical analog legacy: while camera manufacturers still label this interface element after "exposure", the underlying digital algorithm is actually computing the differential Light Value ($\Delta LV$). The camera's internal meter continuously measures the external environmental light value ($LV_{\text{ext}}$) and references it against the current internal camera parameters ($LV_{\text{cam}}$). 
 
