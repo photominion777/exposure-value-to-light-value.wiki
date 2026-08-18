@@ -32,7 +32,7 @@ For practical application, the photographic industry normalizes this luminance v
 
 $$L_{\text{nor}} = L \cdot \frac{100}{K}$$
 
-By doing so, we can define unified variables tailored directly to human visual perception, known as Light Values ($LV$). These are expressed as camera variable $LV_{\text{cam}} = \log_2\left(\frac{N^2}{t} \cdot \frac{100}{S}\right)$ and environmental variable $LV_{\text{ext}} = \log_2(L_{\text{nor}})$. 
+By doing so, we can define unified variables tailored directly to human visual perception, known as Light Values ($LV$). These are expressed as camera variable $LV_{\text{cam}} = \log_2\left(\frac{N^2}{t} \cdot \frac{100}{S}\right)$ and external environmental variable $LV_{\text{ext}} = \log_2(L_{\text{nor}})$. 
 
 Multiplying equation (3) by $\frac{100}{K}$ and applying a base-2 logarithm ($\log_2$) mathematically derives our modern optimal light value balance:
 
