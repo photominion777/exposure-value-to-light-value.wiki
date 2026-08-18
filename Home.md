@@ -2,6 +2,10 @@
 
 ---
 
+Scope: This framework and simulation strictly model the internal, automated in-camera metering software logic (output lightness) and are not a practical guide for raw exposure optimization (like ETTR).
+
+---
+
 ## Camera Settings and the Exposure Triangle
 
 For optimal exposure, modern cameras provide three adjustable parameters: the aperture f-number ($N$), the exposure time or shutter speed ($t$), and the ISO speed ($S$, ISO arithmetic speed / film speed).
