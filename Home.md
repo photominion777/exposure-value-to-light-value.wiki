@@ -28,9 +28,6 @@ Shifting the variable yields the updated condition:
 
 $$\frac{N^2}{t} \cdot \frac{K}{S} = L \quad (3)$$
 
-
-$$\frac{N^2}{t} \cdot \frac{K}{S} = L \quad (3)$$
-
 For practical application, the photographic industry normalizes this luminance value to $L_{\text{nor}}$:
 
 $$L_{\text{nor}} = L \cdot \frac{100}{K}$$
