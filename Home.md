@@ -83,6 +83,8 @@ To re-establish an optimal balance, the photographer or the automated camera sys
 Any combination of manual adjustments that yields a net reduction of 2 f-stops across the system successfully restores mathematically optimal light value conditions for the photograph.
 
 ---
+## 📖 Use the interactive light meter simulation
+To get an intuitive understanding of how the math works behind the scenes:
 
 👉 **[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/photominion777/exposure-value-to-light-value/blob/main/Light_Meter_Simulation.ipynb)**
 
