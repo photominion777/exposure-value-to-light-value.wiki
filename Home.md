@@ -22,7 +22,12 @@ $$EV_{\text{cam}} = EV_{\text{ext}}   \quad (2)$$
 
 However, this conventional setup represents a historical legacy. Because of it, one must always specify the corresponding Exposure Value at a fixed given ISO speed. 
 
-In modern digital workflows, the ISO speed has transitioned into a fully dynamic, adjustable camera parameter. Therefore, it mathematically makes sense to shift this variable to the left side of our optimization equation (1). The only true external parameter dictated solely by the environment is the ambient luminance $L$ (brightness). Shifting the variables yields the updated condition:
+> **The Paradigm Shift:** In 1960, film speed ($S$) was a rigid environmental constraint locked into the chemistry of a film roll. Today, digital ISO has transitioned into a fully dynamic internal system parameter calculated in real-time by the camera's processor. Shifting this variable to the left side of our optimization equation (1) isolates ambient luminance ($L$) as the only true external variable, flawlessly mapping the modern software logic of digital light meters.
+
+Shifting the variables yields the updated condition:
+
+$$\frac{N^2}{t} \cdot \frac{K}{S} = L \quad (3)$$
+
 
 $$\frac{N^2}{t} \cdot \frac{K}{S} = L \quad (3)$$
 
