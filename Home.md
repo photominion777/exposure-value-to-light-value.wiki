@@ -6,7 +6,9 @@ Scope: This framework and simulation strictly model the internal, automated in-c
 
 ---
 
-> 💡 **Key Takeaway:** Modern in-camera exposure meters don't actually show the classic *Exposure Value (EV)*. Instead, the digital algorithm computes the precise **Light Value Difference ($\Delta LV$)** – measuring the exact deviation between the external environmental light value ($LV_{\text{ext}}$) and your internal camera settings light value ($LV_{\text{cam}}$).
+> [!NOTE]
+> **Key Takeaway:** Modern in-camera exposure meters don't actually show the classic *Exposure Value (EV)*. Instead, the digital algorithm computes the precise **Light Value Difference ($\Delta LV$)** – measuring the exact deviation between the external environmental light value ($LV_{\text{ext}}$) and your internal camera settings light value ($LV_{\text{cam}}$).
+
 
 ---
 
