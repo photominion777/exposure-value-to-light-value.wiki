@@ -58,7 +58,7 @@ $$av = \log_2(N^2)$$
 $$tv = \log_2(t)$$
 $$sv = \log_2\left(\frac{S}{100}\right)$$
 
-The overall camera light value ($LV_{\text{cam}}$) gracefully decomposes additively into three distinct f-stop components:
+The overall camera light value ($LV_{\text{cam}}$) decomposes into three additive components:
 
 $$LV_{\text{cam}} = av - tv - sv \quad (5)$$
 
