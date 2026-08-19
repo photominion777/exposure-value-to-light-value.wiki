@@ -80,7 +80,7 @@ Many modern camera manufacturers have natively integrated this exact mathematica
 
 $$\Delta LV = LV_{\text{ext}} - LV_{\text{cam}} \quad (6)$$
 
-This delta is widely known to photographers as the Exposure Compensation Scale (or exposure light meter). Crucially, this terminology represents another layer of the historical analog legacy: while camera manufacturers still label this interface element after "exposure", the underlying digital algorithm is actually computing the Light Value Difference $\Delta LV$ defined in equation (6). The camera's internal meter continuously measures the external environmental light value ($LV_{\text{ext}}$) and references it against the current internal camera parameters ($LV_{\text{cam}}$). 
+This delta is widely known to photographers as the Exposure Compensation Scale (or exposure light meter). Crucially, this terminology represents another layer of the historical analog legacy: while camera manufacturers still label this interface element after "exposure", the underlying digital algorithm is actually computing the _Light Value Difference_ $\Delta LV$ defined in equation (6). The camera's internal meter continuously measures the external environmental light value ($LV_{\text{ext}}$) and references it against the current internal camera parameters ($LV_{\text{cam}}$). 
 
 If the digital "exposure" indicator $\Delta LV$ shows a positive deviation from zero—for instance, a value of $+2$ f-stops—it mathematically signifies that the current configuration will yield an image that is 4 times overexposed ($2^2 = 4$). 
 
