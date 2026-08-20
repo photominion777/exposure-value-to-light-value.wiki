@@ -2,7 +2,7 @@
 
 Welcome to the central hub for mathematical frameworks and software simulation logic in modern digital photography. 
 
-The goal of this project is to deconstruct historical analog legacies in camera firmware and redefine how exposure, lightness, and sensor boundaries are modeled mathematically.
+The goal of this project is to deconstruct how camera firmware works behind the scenes and redefine how modern digital camera functionalities are modeled mathematically.
 
 ---
 
