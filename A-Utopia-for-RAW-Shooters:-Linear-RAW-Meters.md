@@ -59,11 +59,11 @@ A native RAW light meter interface replaces the traditional JPEG "Exposure Compe
 
 To monitor this, the algorithm continuously tracks the deviation of the scene's dynamic peak signal from the fixed sensor saturation ceiling, yielding the **RAW ETTR Signal Deviation (\(\Delta y_{\text{ETTR}}\))**:
 
-\[\Delta y_{\text{ETTR}} = y_{\text{peak}} - y_{\text{sat}} \quad (4)\]
+$$\Delta y_{\text{ETTR}} = y_{\text{peak}} - y_{\text{sat}} \quad (4)$$
 
 By substituting the additive peak signal logic from Equation (3) into Equation (4), we derive the final algorithmic evaluation for a modern RAW light meter:
 
-\[\Delta y_{\text{ETTR}} = (e_{\text{peak}} - av + tv + sv_{\text{raw}}) - y_{\text{sat}} \quad (5)\]
+$$\Delta y_{\text{ETTR}} = (e_{\text{peak}} - av + tv + sv_{\text{raw}}) - y_{\text{sat}} \quad (5)$$
 
 ### Practical Reading of the Scale:
 * **\(\Delta y_{\text{ETTR}} = 0\)**: Optimal ETTR Exposure Equilibrium. The brightest channel perfectly fills the sensor's physical capacity without clipping. Highlight data is intact; shadow noise is minimized.
@@ -79,13 +79,13 @@ RAW Meter UI Scale Representation:
 
 ## Integrating User-Defined Exposure Compensation
 
-A major advantage of this closed mathematical approach is that it easily accommodates intentional artistic overrides through standard exposure compensation (\(EC_{\text{user}}\)). If a photographer decides to purposely clip certain specular highlights (like chrome reflections or the disc of the sun) to keep shadows cleaner, they dial in a positive compensation value.
+A major advantage of this closed mathematical approach is that it easily accommodates intentional artistic overrides through standard exposure compensation $\(EC_{\text{user}}\)$. If a photographer decides to purposely clip certain specular highlights (like chrome reflections or the disc of the sun) to keep shadows cleaner, they dial in a positive compensation value.
 
 The internal software logic shifts the displayed output value accordingly:
 
-\[\Delta y_{\text{Display}} = \Delta y_{\text{ETTR}} - EC_{\text{user}} \quad (6)\]
+$$\Delta y_{\text{Display}} = \Delta y_{\text{ETTR}} - EC_{\text{user}} \quad (6)$$
 
-For instance, if the user dials in \(EC_{\text{user}} = +1.5\), the meter will display `-1.5` when the sensor hits perfect ETTR (\(\Delta y_{\text{ETTR}} = 0\)). To zero out the meter scale (\(\Delta y_{\text{Display}} = 0\)), the camera or photographer must increase exposure parameters by 1.5 stops—knowingly and predictably blowing out the least important highlights by exactly 1.5 stops to maximize shadow details.
+For instance, if the user dials in $\(EC_{\text{user}} = +1.5\)$, the meter will display `-1.5` when the sensor hits perfect ETTR $\(\Delta y_{\text{ETTR}} = 0\)$. To zero out the meter scale $\(\Delta y_{\text{Display}} = 0\)$, the camera or photographer must increase exposure parameters by 1.5 stops—knowingly and predictably blowing out the least important highlights by exactly 1.5 stops to maximize shadow details.
 
 ---
 
