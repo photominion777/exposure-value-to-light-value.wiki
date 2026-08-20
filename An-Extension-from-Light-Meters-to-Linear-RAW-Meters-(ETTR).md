@@ -1,5 +1,3 @@
-# A utopia for RAW Shooters: An extension from Light Meters to Linear RAW Meters (ETTR)
-
 Scope: This framework and simulation strictly model a theoretical internal in-camera RAW-metering software logic based on linear sensor limits (ETTR Optimization) and are independent of standard JPEG rendering algorithms or mid-gray destination targets.
 
 > [!NOTE]
