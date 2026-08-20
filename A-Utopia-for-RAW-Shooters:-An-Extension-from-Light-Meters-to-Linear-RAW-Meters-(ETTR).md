@@ -92,7 +92,7 @@ For instance, if the user dials in $\(EC_{\text{user}} = +1.5\)$, the meter will
 To witness this mathematical framework in action, you can run the interactive **Linear RAW Exposure Meter Simulator** directly in your browser via Google Colab. The simulation replicates the exact APEX-log logic, hardware saturation points, and viewport metrics defined in this article.
 
 > [!TIP]
-> **🚀 Launch the Simulator:** Open the interactive framework on colab **[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/photominion777/exposure-value-to-light-value/blob/main/raw-meter/RAW_Meter_Simulation.ipynb)**
+> **🚀 Launch the Simulator:** Open the interactive framework on **[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/photominion777/exposure-value-to-light-value/blob/main/raw-meter/RAW_Meter_Simulation.ipynb)**
 
 ### Execution Instructions:
 1. Log into your Google account.
