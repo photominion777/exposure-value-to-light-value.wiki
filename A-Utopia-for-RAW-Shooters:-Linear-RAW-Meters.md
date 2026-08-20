@@ -55,9 +55,9 @@ This framework mathematically highlights why standard in-camera light meters fai
 
 ## The Theoretical RAW Meter Scale
 
-A native RAW light meter interface replaces the traditional JPEG "Exposure Compensation" scale. The ultimate goal of raw exposure optimization (ETTR) is to achieve a perfect exposure equilibrium where \(\Delta y_{\text{ETTR}} = 0\). This specific state indicates that the peak channel balances exactly at the edge of saturation—maximizing the signal-to-noise ratio without destroying vital highlight data (\(y_{\text{peak}} = y_{\text{sat}}\)).
+A native RAW light meter interface replaces the traditional JPEG "Exposure Compensation" scale. The ultimate goal of raw exposure optimization (ETTR) is to achieve a perfect exposure equilibrium where $\(\Delta y_{\text{ETTR}} = 0\)$. This specific state indicates that the peak channel balances exactly at the edge of saturation—maximizing the signal-to-noise ratio without destroying vital highlight data $\(y_{\text{peak}} = y_{\text{sat}}\)$.
 
-To monitor this, the algorithm continuously tracks the deviation of the scene's dynamic peak signal from the fixed sensor saturation ceiling, yielding the **RAW ETTR Signal Deviation (\(\Delta y_{\text{ETTR}}\))**:
+To monitor this, the algorithm continuously tracks the deviation of the scene's dynamic peak signal from the fixed sensor saturation ceiling, yielding the **RAW ETTR Signal Deviation $\(\Delta y_{\text{ETTR}}\)$**:
 
 $$\Delta y_{\text{ETTR}} = y_{\text{peak}} - y_{\text{sat}} \quad (4)$$
 
@@ -66,9 +66,9 @@ By substituting the additive peak signal logic from Equation (3) into Equation (
 $$\Delta y_{\text{ETTR}} = (e_{\text{peak}} - av + tv + sv_{\text{raw}}) - y_{\text{sat}} \quad (5)$$
 
 ### Practical Reading of the Scale:
-* **\(\Delta y_{\text{ETTR}} = 0\)**: Optimal ETTR Exposure Equilibrium. The brightest channel perfectly fills the sensor's physical capacity without clipping. Highlight data is intact; shadow noise is minimized.
-* **\(\Delta y_{\text{ETTR}} < 0\)**: Underexposure relative to sensor capability. You are leaving dynamic range on the table and accumulating unnecessary shadow noise.
-* **\(\Delta y_{\text{ETTR}} > 0\)**: Highlight clipping. Data in the brightest channels is permanently lost (\(\max_{c}(Y_c) > Y_{\text{sat}}\)), but might be intentionally chosen by raw shooters.
+* **$\(\Delta y_{\text{ETTR}} = 0\)$**: Optimal ETTR Exposure Equilibrium. The brightest channel perfectly fills the sensor's physical capacity without clipping. Highlight data is intact; shadow noise is minimized.
+* **$\(\Delta y_{\text{ETTR}} < 0\)$**: Underexposure relative to sensor capability. You are leaving dynamic range on the table and accumulating unnecessary shadow noise.
+* **$\(\Delta y_{\text{ETTR}} > 0\)$**: Highlight clipping. Data in the brightest channels is permanently lost $\(\max_{c}(Y_c) > Y_{\text{sat}}\)$, but might be intentionally chosen by raw shooters.
 
 ```text
 RAW Meter UI Scale Representation:
