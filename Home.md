@@ -14,7 +14,7 @@ The goal of this project is to deconstruct historical analog legacies in camera 
     *   **Status:** Open-Source (MIT License)
 
 ### 🔴 Part 2: Input-Driven Sensor Optimization (Linear RAW & ETTR)
-*   **[[A Utopia for RAW Shooters: Linear RAW Meters]]**
+*   **[[An Extension from Light Meters to Linear RAW Meters (ETTR)]]**
     *   **Scope:** This advanced framework shifts the focus to linear sensor saturation limits ($Y_{\text{sat}}$) to maximize dynamic range without highlight clipping. Features independent white-balance analysis and a mathematically decoupled operational UI.
     *   **Status:** Proprietary / Commercial Exploitation Strictly Prohibited
 
