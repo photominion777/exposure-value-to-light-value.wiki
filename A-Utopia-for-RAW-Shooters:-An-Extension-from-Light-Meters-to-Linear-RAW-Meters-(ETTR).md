@@ -106,7 +106,7 @@ Remark: Observe how the system evaluates the 18% mid-gray target versus the scen
 
 ## Technical Appendix: In-Camera Visual Dashboard (The Dual-Feedback Mechanism)
 
-A native RAW-metering camera ecosystem requires two completely decoupled visual feedback channels working in parallel: an un-manipulated **Linear RAW Histogram** to evaluate physical data distribution, and a tactical **Viewfinder Scale** (\(\Delta y_{\text{Display}}\)) for rapid, intuitive exposure adjustments.
+A native RAW-metering camera ecosystem requires two completely decoupled visual feedback channels working in parallel: an un-manipulated **Linear RAW Histogram** to evaluate physical data distribution, and a tactical **Viewfinder Scale** $\(\Delta y_{\text{Display}}\)$ for rapid, intuitive exposure adjustments.
 
 ```text
                +---------------------------------------+
@@ -137,7 +137,7 @@ A native RAW-metering camera ecosystem requires two completely decoupled visual 
 ### Mathematical Scene Generation
 Because the software simulator runs without real sensor hardware, the live histogram does not capture an actual photo. Instead, it generates a synthetic image signal based on a multi-peak **Gaussian Mixture Model (GMM)**. 
 
-The distribution frequency of the pixels across the linear range ($y_{\text{hist}}$) is dynamically plotted against the calculated peak linear signal voltage ($Y_{\text{peak}} \equiv \max_{c}(Y_c)$):
+The distribution frequency of the pixels across the linear range ($y_{\text{hist}}$) is dynamically plotted against the calculated peak linear signal voltage $Y_{\text{peak}} \equiv \max_{c}(Y_c)$:
 
 $$ y_{\text{hist}}(x) = 0.7 \cdot e^{-\frac{(x - 0.8 \cdot Y_{\text{peak}})^2}{2\sigma^2}} + 0.4 \cdot e^{-\frac{(x - 0.3 \cdot Y_{\text{peak}})^2}{2(1.5\sigma)^2}} + 0.3 \cdot e^{-\frac{(x - Y_{\text{peak}})^2}{2(0.1\sigma)^2}} $$
 
