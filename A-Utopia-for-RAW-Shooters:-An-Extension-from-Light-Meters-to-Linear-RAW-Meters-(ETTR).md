@@ -162,10 +162,12 @@ This workflow perfectly resolves the classic ETTR dilemma: The histogram visuall
 This analytical framework and all mathematical derivations are proprietary and published under the terms of the **Proprietary Research License**. 
 
 #### Permitted Uses:
-* Academic citation, non-commercial peer-review, and personal educational research are strictly permitted.
-* Running, testing, and sharing the interactive Google Colab simulation dashboard for educational purposes is permitted.
+1. Academic citation, non-commercial peer-review, and personal educational research are strictly permitted.
+2. Running, testing, and sharing the interactive Google Colab simulation dashboard for educational purposes is permitted.
+3. Any academic reuse of these equations and documentation must credit **photominion777** and link back to this repository.
 
 #### Prohibited Uses:
-* Any commercial exploitation, modification, or integration of these equations, mathematical logic, or UI dashboard workflows into digital camera firmware, software applications, or hardware light meters is **STRICTLY PROHIBITED** without a separate, written commercial license.
+1. Any commercial exploitation, modification, or integration of these equations, mathematical logic, or UI dashboard workflows into digital cameras, firmware, raw-processing software, or hardware light meters is STRICTLY PROHIBITED.
+2. Commercial entities must acquire a written commercial license from the author prior to any implementation.
 
-Any academic reuse of these equations and documentation must credit **photominion777** and link back to this repository.
+
