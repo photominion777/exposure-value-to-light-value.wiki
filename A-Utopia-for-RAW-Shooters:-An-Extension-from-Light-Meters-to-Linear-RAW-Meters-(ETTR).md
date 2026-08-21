@@ -1,10 +1,14 @@
 Scope: This framework and simulation strictly model a theoretical internal in-camera RAW-metering software logic based on linear sensor limits (ETTR Optimization) and are independent of standard JPEG rendering algorithms or mid-gray destination targets.
 
- **💡 The Core Essence of modelling the Linear RAW Meter:**
-* **Input-Driven Physics:** Traditional meters calculate light to achieve an arbitrary 18% mid-gray output. This model evaluates raw data strictly at the sensor level based on physical capacity.
-* **Effective Headroom Tracking:** The digital saturation ceiling ($y_{\text{sat}}$) is an unmovable hardware wall. Increasing analog gain ($sv_{\text{raw}}$) reduces effective headroom, driving the peak signal faster against that wall.
-* **SNR Maximization:** By mathematically tracking the exact RAW signal deviation ($\Delta y_{\text{ETTR}} = 0$), the peak-driven approach maximizes the signal-to-noise ratio while flawlessly protecting highlights from clipping.
-* **The Seamless Workflow:** By decoupling sensor physics from visual intent through an adjustable artistic bias ($EC_{\text{user}}$), the framework bridges the gap between pure hardware optimization and traditional, rapid in-camera metering.
+> [!NOTE]
+> **Key Takeaway:** A true RAW exposure meter computes the **RAW ETTR Signal Deviation ($\Delta y_{\text{ETTR}}$)** to measure the distance between the physical saturation limit ($y_{\text{sat}}$) and the peak signal ($y_{\text{peak}}$).
+>
+> 💡 **The Core Essence:**
+> * **Input-Driven Physics:** Evaluates raw data at the sensor level rather than targeting mid-gray.
+> * **Effective Headroom Tracking:** Hardware limits remain fixed while analog gain reduces headroom [https://github.com/photominion777/exposure-value-to-light-value/wiki/A-Utopia-for-RAW-Shooters:-An-Extension-from-Light-Meters-to-Linear-RAW-Meters-(ETTR)].
+> * **SNR Maximization:** Maximizes signal-to-noise ratio while protecting highlights.
+> * **The Seamless Workflow:** Bridges hardware optimization and traditional metering via artistic bias ($EC_{\text{user}}$) [https://github.com/photominion777/exposure-value-to-light-value/wiki/A-Utopia-for-RAW-Shooters:-An-Extension-from-Light-Meters-to-Linear-RAW-Meters-(ETTR)].
+
 
 
 ## Sensor Physics and the Linear Domain
