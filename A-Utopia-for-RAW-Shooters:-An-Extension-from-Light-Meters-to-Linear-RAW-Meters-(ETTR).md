@@ -1,7 +1,7 @@
 Scope: This framework and simulation strictly model a theoretical internal in-camera RAW-metering software logic based on linear sensor limits (ETTR Optimization) and are independent of standard JPEG rendering algorithms or mid-gray destination targets.
 
 > [!NOTE]
-> **Key Takeaway:** A true RAW exposure meter computes the **RAW ETTR Signal Deviation ($\Delta y_{\text{ETTR}}=y_{\text{peak}}-y_{\text{sat}}$)** to measure the distance between the peak signal ($y_{\text{peak}}$) and the physical saturation limit ($y_{\text{sat}}$).
+> **Key Takeaway:** A true RAW exposure meter computes the **RAW ETTR Signal Deviation ($\Delta y_{\text{ETTR}}=y_{\text{peak}}-y_{\text{sat}}$)** to measure the distance between the peak signal ($y_{\text{peak}}$) of the brightest color channel and the physical saturation limit ($y_{\text{sat}}$).
 >
 > 💡 **The Core Essence:**
 > * **Input-Driven Physics:** Evaluates raw data at the sensor level rather than targeting mid-gray.
