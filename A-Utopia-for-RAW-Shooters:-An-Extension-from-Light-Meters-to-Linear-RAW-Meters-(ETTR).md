@@ -117,7 +117,7 @@ A common architectural objection from hardware engineers regarding continuous RA
 
 $$\Delta y_{\text{Display}} = (e_{\text{peak}} - av + tv + sv_{\text{raw}}) - y_{\text{sat}} - EC_{\text{user}}$$
 
-By isolating the scene-dependent light distribution through an initial, discrete RAW scanning pulse, the maximum scene luminance parameter ($e_{\text{peak}}$) is locked into memory as a static scalar constant. 
+By isolating the scene-dependent light distribution through an initial, discrete RAW scanning pulse, the maximum scene radiance parameter ($e_{\text{peak}}$) is locked into memory as a static scalar constant. 
 
 From that moment onward, as the user dynamically manipulates the physical aperture ($av$), shutter speed ($tv$), or analog sensor amplification ($sv_{\text{raw}}$), the camera engine **does not need to recalculate** or redraw the full image data distribution array. Instead, the viewfinder metering indicator ($\Delta y_{\text{Display}}$) evaluates the changes through pure scalar APEX arithmetic. 
 
