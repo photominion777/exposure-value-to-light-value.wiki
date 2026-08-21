@@ -53,7 +53,7 @@ This framework mathematically highlights why standard in-camera light meters fai
 
 ## The Theoretical RAW Meter Scale
 
-A native RAW light meter interface replaces the traditional JPEG "Exposure Compensation" scale. The ultimate goal of raw exposure optimization (ETTR) is to achieve a perfect exposure equilibrium where $\(\Delta y_{\text{ETTR}} = 0\)$. This specific state indicates that the peak channel balances exactly at the edge of saturation—maximizing the signal-to-noise ratio without destroying vital highlight data $\(y_{\text{peak}} = y_{\text{sat}}\)$.
+A native RAW light meter interface replaces the traditional JPEG "Exposure Compensation" scale. The ultimate goal of raw exposure optimization (ETTR) is to achieve a perfect exposure equilibrium where $\(\Delta y_{\text{ETTR}} \equiv y_{\text{head}} =0\)$. This specific state indicates that the peak channel balances exactly at the edge of saturation—maximizing the signal-to-noise ratio without destroying vital highlight data $\(y_{\text{peak}} = y_{\text{sat}}\)$.
 
 To monitor this, the algorithm continuously tracks the deviation of the scene's dynamic peak signal from the fixed sensor saturation ceiling, yielding the **RAW ETTR Signal Deviation $\(\Delta y_{\text{ETTR}}\)$**:
 
