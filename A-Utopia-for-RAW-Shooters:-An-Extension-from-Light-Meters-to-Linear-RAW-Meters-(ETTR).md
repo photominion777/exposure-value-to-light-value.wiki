@@ -5,7 +5,7 @@ Scope: This framework and simulation strictly model a theoretical internal in-ca
 >
 > 💡 **The Core Essence:**
 > * **Input-Driven Physics:** Evaluates raw data at the sensor level rather than targeting mid-gray.
-> * **Effective Headroom Tracking:** Hardware limits remain fixed while analog gain reduces headroom [https://github.com/photominion777/exposure-value-to-light-value/wiki/A-Utopia-for-RAW-Shooters:-An-Extension-from-Light-Meters-to-Linear-RAW-Meters-(ETTR)].
+> * **Effective Headroom Tracking:** Hardware limits remain fixed while analog gain reduces headroom.
 > * **SNR Maximization:** Maximizes signal-to-noise ratio while protecting highlights.
 > * **The Seamless Workflow:** Bridges hardware optimization and traditional metering via artistic bias ($EC_{\text{user}}$) 
 
