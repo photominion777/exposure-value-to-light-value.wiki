@@ -1,6 +1,6 @@
 Scope: This framework and simulation strictly model a theoretical internal in-camera RAW-metering software logic based on linear sensor limits (ETTR Optimization) and are independent of standard JPEG rendering algorithms or mid-gray destination targets.
 
- **💡 The Core Essence of the Linear RAW Meter:** ### 
+ **💡 The Core Essence of the Linear RAW Meter:**
 * **Input-Driven Physics:** Traditional meters calculate light to achieve an arbitrary 18% mid-gray output. This model evaluates raw data strictly at the sensor level based on physical capacity.
 * **Effective Headroom Tracking:** The digital saturation ceiling ($y_{\text{sat}}$) is an unmovable hardware wall. Increasing analog gain ($sv_{\text{raw}}$) reduces effective headroom, driving the peak signal faster against that wall.
 * **SNR Maximization:** By mathematically tracking the exact RAW signal deviation ($\Delta y_{\text{ETTR}} = 0$), the peak-driven approach maximizes the signal-to-noise ratio while flawlessly protecting highlights from clipping.
