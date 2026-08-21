@@ -36,7 +36,7 @@ $$y_c = e_c - av + tv + sv_{\text{raw}} \quad (2)$$
 
 To track the exposure ceiling of the entire system, we isolate the maximum un-attenuated scene radiance value present in the current composition as our fixed baseline light parameter, defined as $e_{\text{peak}} \equiv \max_{c}(e_c)$. 
 
-Since the camera variables ($av, tv, sv_{\text{raw}}$) affect all channels uniformly, the overall dynamic peak signal value of the captured scene ($y_{\text{peak}}\equiv \max_{c} (y_c)$) remains a direct function of active camera adjustments, and thus:
+Since the camera variables ($av, tv, sv_{\text{raw}}$) affect all channels uniformly, the overall dynamic peak signal value of the captured scene $\(y_{\text{peak}}\equiv \max_{c} (y_c)\)$ remains a direct function of active camera adjustments, and thus:
 
 $$y_{\text{peak}} = e_{\text{peak}} - av + tv + sv_{\text{raw}} \quad (3)$$
 
