@@ -111,6 +111,18 @@ To witness this mathematical framework in action, you can run the interactive **
 Remark: Observe how the system evaluates the 18% mid-gray target versus the scene peak, demonstrating why classic light meters force a massive 800% overutilization of linear raw space when trying to meter for pure highlight protection.
 
 ---
+### Integrating a Resource-Efficient "Snapshot" Metering Engine
+
+A common architectural objection from hardware engineers regarding continuous RAW evaluation during live view is the computational overhead of parsing multi-megapixel Bayer channels in every single sensor read cycle. This framework bypasses the processing bottleneck entirely by decoupling the real-time execution loop into a two-stage asynchronous pipeline:
+
+$$\Delta y_{\text{Display}} = (e_{\text{peak}} - av + tv + sv_{\text{raw}}) - y_{\text{sat}} - EC_{\text{user}}$$
+
+By isolating the scene-dependent light distribution through an initial, discrete RAW scanning pulse, the maximum scene luminance parameter ($e_{\text{peak}}$) is locked into memory as a static scalar constant. 
+
+From that moment onward, as the user dynamically manipulates the physical aperture ($av$), shutter speed ($tv$), or analog sensor amplification ($sv_{\text{raw}}$), the camera engine **does not need to recalculate** or redraw the full image data distribution array. Instead, the viewfinder metering indicator ($\Delta y_{\text{Display}}$) evaluates the changes through pure scalar APEX arithmetic. 
+
+This hybrid loop delivers instantaneous real-time updates at the native EVF frame rate with zero latency, entirely avoiding thermal compounding, processing congestion, or unnecessary battery drainage.
+---
 
 ## Technical Appendix: In-Camera Visual Dashboard (The Dual-Feedback Mechanism)
 
