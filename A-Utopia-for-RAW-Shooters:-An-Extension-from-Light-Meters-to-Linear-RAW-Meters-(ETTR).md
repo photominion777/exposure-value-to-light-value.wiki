@@ -64,9 +64,9 @@ By substituting the additive peak signal logic from Equation (3) into Equation (
 $$\Delta y_{\text{ETTR}} = (e_{\text{peak}} - av + tv + sv_{\text{raw}}) - y_{\text{sat}} \quad (5)$$
 
 ### Practical Reading of the Scale:
-* **$\(\Delta y_{\text{ETTR}} = 0\)$**: Optimal ETTR Exposure Equilibrium. The brightest channel perfectly fills the sensor's physical capacity without clipping. Highlight data is intact; shadow noise is minimized. No effective headroom
-* **$\(\Delta y_{\text{ETTR}} < 0\)$**: Underexposure relative to sensor capability. You are leaving dynamic range on the table and accumulating unnecessary shadow noise.
-* **$\(\Delta y_{\text{ETTR}} > 0\)$**: Highlight clipping. Data in the brightest channels is permanently lost, but might be intentionally chosen by raw shooters.
+* **$\(\Delta y_{\text{ETTR}} = 0\)$**: Optimal ETTR Exposure Equilibrium, no effective headroom $y_{\text{head}}=-\Delta y_{\text{ETTR}}=0$. The brightest channel perfectly fills the sensor's physical capacity without clipping. Highlight data is intact; shadow noise is minimized. 
+* **$\(\Delta y_{\text{ETTR}} < 0\)$**: Underexposure relative to sensor capability. Positive effective headroom $/(y_{\text{head}}>0\)$, i.e. you are leaving dynamic range on the table and accumulating unnecessary shadow noise.
+* **$\(\Delta y_{\text{ETTR}} > 0\)$**: Highlight clipping. Negative effective headroom $/(y_{\text{head}}<0\)$. Data in the brightest channels is permanently lost, but might be intentionally chosen by raw shooters.
 
 ```text
 RAW Meter UI Scale Representation:
