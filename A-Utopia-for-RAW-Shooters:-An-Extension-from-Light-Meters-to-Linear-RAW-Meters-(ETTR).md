@@ -122,6 +122,7 @@ By isolating the scene-dependent light distribution through an initial, discrete
 From that moment onward, as the user dynamically manipulates the physical aperture ($av$), shutter speed ($tv$), or analog sensor amplification ($sv_{\text{raw}}$), the camera engine **does not need to recalculate** or redraw the full image data distribution array. Instead, the viewfinder metering indicator ($\Delta y_{\text{Display}}$) evaluates the changes through pure scalar APEX arithmetic. 
 
 This hybrid loop delivers instantaneous real-time updates at the native EVF frame rate with zero latency, entirely avoiding thermal compounding, processing congestion, or unnecessary battery drainage.
+
 ---
 
 ## Technical Appendix: In-Camera Visual Dashboard (The Dual-Feedback Mechanism)
