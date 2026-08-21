@@ -113,7 +113,7 @@ Remark: Observe how the system evaluates the 18% mid-gray target versus the scen
 ---
 ### Integrating a Resource-Efficient "Snapshot" Metering Engine
 
-A common architectural objection from hardware engineers regarding continuous RAW evaluation during live view is the computational overhead of parsing multi-megapixel Bayer channels in every single sensor read cycle. This framework bypasses the processing bottleneck entirely by decoupling the real-time execution loop into a two-stage asynchronous pipeline:
+A common architectural objection from hardware engineers regarding continuous RAW evaluation during live view is the computational overhead of parsing multi-megapixel raw channels in every single sensor read cycle. This framework bypasses the processing bottleneck entirely by decoupling the real-time execution loop into a two-stage asynchronous pipeline:
 
 $$\Delta y_{\text{Display}} = (e_{\text{peak}} - av + tv + sv_{\text{raw}}) - y_{\text{sat}} - EC_{\text{user}}$$
 
