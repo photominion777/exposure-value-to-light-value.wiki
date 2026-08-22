@@ -174,10 +174,10 @@ This workflow perfectly resolves the classic ETTR dilemma: The histogram visuall
 
 ---
 
-## Physical Appendix: Derivation and Spectral Characterization of $\kappa$
+## Physical Appendix: Derivation and Spectral Characterization of $\kappa$  passes through a lens with an f-number $N$ reaching a single pixel's geometric area 
 
 ### 1. The Optical Power on Pixel Level (The Camera Equation)
-We start with a scene emitting a continuous spectral radiance $L(\lambda)$ in $\text{W} \cdot \text{m}^{-2} \cdot \text{sr}^{-1} \cdot \text{nm}^{-1}$. According to classical radiometry, the total optical power $\Phi_i$ (in Watts) reaching a single pixel's geometric area $A_{\text{pixel}}$ passes through a lens with an f-number $N$ and an optical transmission factor $\tau_{\text{optics}}$. Within the spectral band of channel $i$, this light is further modulated by the transmission curve $T_i(\lambda)$ of the Color Filter Array (CFA):
+We start with a scene emitting a continuous spectral radiance $L(\lambda)$ in $\text{W} \cdot \text{m}^{-2} \cdot \text{sr}^{-1} \cdot \text{nm}^{-1}$. This light passes through a lens with an f-number $N$ and an optical transmission factor $\tau_{\text{optics}}$, and is further modulated by the transmission curve $T_i(\lambda)$ of the Color Filter Array (CFA). As a result, the total optical power $\Phi _{i}$ (in Watts) reaching a single pixel's geometric area $A_{\text{pixel}}$ within the spectral band of channel $i$ is given by
 
 $$\Phi_i = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot N^2} \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
 
