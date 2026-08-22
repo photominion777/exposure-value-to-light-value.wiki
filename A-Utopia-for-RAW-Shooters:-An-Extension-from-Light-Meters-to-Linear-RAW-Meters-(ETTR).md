@@ -183,7 +183,7 @@ This workflow perfectly resolves the classic ETTR dilemma: The histogram visuall
 ### 1. The Optical Power on Pixel Level (The Camera Equation)
 We start with a scene emitting a continuous spectral radiance $L(\lambda)$ in $\text{W} \cdot \text{m}^{-2} \cdot \text{sr}^{-1} \cdot \text{nm}^{-1}$. According to classical radiometry, the total optical power $\Phi_i$ (in Watts) reaching a single pixel's geometric area $A_{\text{pixel}}$ passes through a lens with an f-number $N$ and an optical transmission factor $\tau_{\text{optics}}$. Within the spectral band of channel $i$, this light is further modulated by the transmission curve $T_i(\lambda)$ of the Color Filter Array (CFA):
 
-$$\Phi_i = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot N^2} \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \, d\lambda$$
+$$\Phi_i = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot N^2} \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
 
 ### 2. Transition to Quantum Physics (Photon Flow to Photoelectrons)
 To convert the energy flux into the discrete, countable mean number of generated photoelectrons ($\mu_i$), we divide the continuous spectral energy by the energy of an individual photon at wavelength $\lambda$ using the Planck-Einstein relation $E_{\text{photon}}(\lambda) = \frac{h \cdot c}{\lambda}$. Multiplying this by the exposure time $t$ and the internal quantum efficiency of the bare silicon sensor $QE_{\text{silicon}}(\lambda)$ yields the expected charge before amplification:
