@@ -25,4 +25,4 @@ Both frameworks feature dedicated, real-time Python simulations with interactive
 
 👉 Light-Meter Simulation **[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/photominion777/exposure-value-to-light-value/blob/main/light-meter/Light_Meter_Simulation.ipynb)**
 
-👉 Raw-Meter Simulation**[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/photominion777/exposure-value-to-light-value/blob/main/raw-meter/RAW_Meter_Simulation.ipynb)**
+👉 Raw-Meter Simulation **[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/photominion777/exposure-value-to-light-value/blob/main/raw-meter/RAW_Meter_Simulation.ipynb)**
