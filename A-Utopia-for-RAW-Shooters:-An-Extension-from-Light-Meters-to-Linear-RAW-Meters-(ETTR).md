@@ -190,7 +190,7 @@ To convert the energy flux into the discrete, countable mean number of generated
 
 $$\mu_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda$$
 
-### 3. Integrating the Digital Conversion and Defining Environmental Radiance
+### 3. Digital signal equation and Defining Environmental Radiance
 To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the camera applies the ISO amplification factor $G(S)$ and divides the electronic charge by the digital conversion factor $K_{\text{gain}}$ (electrons per DN):
 
 $$Y_i = \mu_i \cdot \frac{G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda \right) \cdot \frac{t \cdot G(S)}{N^2}$$
