@@ -186,7 +186,7 @@ We start with a scene emitting a continuous spectral radiance $L(\lambda)$ in $\
 $$\Phi_i = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot N^2} \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \, d\lambda$$
 
 ### 2. Transition to Quantum Physics (Photon Flow to Photoelectrons)
-To convert the energy flux into the discrete, countable mean number of generated photoelectrons ($\mu_i$), we divide the continuous spectral energy by the energy of an individual photon at wavelength $\lambda$ using the Planck-Einstein relation $E_{\text{photon}}(\lambda) = \frac{h \cdot c}{\lambda}$. Multiplying this by the exposure time $t$ and the internal quantum efficiency of the bare silicon sensor $\(QE_{\text{silicon}}(\lambda)\)$ yields the expected charge before amplification:
+To convert the energy flux into the discrete, countable mean number of generated photoelectrons ($\mu_i$), we divide the continuous spectral energy by the energy of an individual photon at wavelength $\lambda$ using the Planck-Einstein relation $E_{\text{photon}}(\lambda) = \frac{h \cdot c}{\lambda}$. Multiplying this by the exposure time $t$ and the internal quantum efficiency of the bare silicon sensor $QE_{\text{silicon}}(\lambda)$ yields the expected charge before amplification:
 
 $$\mu_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda$$
 
