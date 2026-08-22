@@ -126,7 +126,7 @@ You can actively reverse-engineer and observe this phenomenon by using the simul
 
 **The Result:** The moment the needle hits zero, look at the absolute hardware matrix in the terminal: the **ADC Range Utilization explodes to 800%**, driving the sensor deep into catastrophic clipping. 
 
-Conversely, if a conventional camera face-value reading shows a "perfectly balanced" exposure at `1/125s`, your signal is actually pinned down at that regulatory 12.5% mark—meaning that classic metering logic forces an artificial **8x (700% additional) linear space misallocation**, leaving 87.5% of your sensor's physical electron capacity completely unutilized in the shadows.
+Conversely, if a conventional camera face-value reading shows a "perfectly balanced" exposure at `1/125s`, your signal is actually pinned down at that regulatory 12.5% mark—meaning that classic metering logic forces an artificial **8x linear space misallocation**, leaving 87.5% of your sensor's physical electron capacity completely unutilized in the shadows.
 
 
 ---
