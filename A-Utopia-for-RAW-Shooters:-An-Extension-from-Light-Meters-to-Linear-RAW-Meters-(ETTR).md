@@ -202,7 +202,7 @@ $$L_i = \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
 ### 4. The Effective Quantum Yield ($QY_{\text{eff}, i}$) and Spectral Scaling ($\gamma_i$)
 Conceptually, the Effective Quantum Yield represents the physical conversion efficiency of the sensor channel, defined as:
 
-$$QY_{\text{eff}, i} = \frac{\text{\# collected electrons per second per channel}}{\text{\# incoming photons per second per channel}}$$
+$$QY_{\text{eff}, i} = \frac{\text{num. of collected electrons per second per channel}}{\text{num. of incoming photons per second per channel}}$$
 
 To demonstrate why the system normalization remains entirely independent of absolute scene brightness, we break down the continuous scene radiance $L(\lambda)$ into a scalar representing the absolute intensity $I_{\text{scene}}$ and a normalized function representing the relative spectral distribution profile $s(\lambda)$:
 
