@@ -94,7 +94,7 @@ $$\Delta y_{\text{Display}} = \Delta y_{\text{ETTR}} - EC_{\text{user}} \quad (6
 For instance, if the user dials in $\(EC_{\text{user}} = +1.5\)$, the meter will display `-1.5` when the sensor hits perfect ETTR $\(\Delta y_{\text{ETTR}} = 0\)$. To zero out the meter scale $\(\Delta y_{\text{Display}} = 0\)$, the camera or photographer must increase exposure parameters by 1.5 stops—knowingly and predictably blowing out the least important highlights by exactly 1.5 stops to maximize shadow details.
 
 
-### Integrating a Resource-Efficient "Snapshot" Metering Engine
+## Integrating a Resource-Efficient "Snapshot" Metering Engine
 
 A common architectural objection from hardware engineers regarding continuous RAW evaluation during live view is the computational overhead of parsing multi-megapixel raw channels in every single sensor read cycle. This framework bypasses the processing bottleneck entirely by decoupling the real-time execution loop into a two-stage asynchronous pipeline:
 
