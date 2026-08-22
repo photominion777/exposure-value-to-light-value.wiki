@@ -232,6 +232,19 @@ $$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_
 
 This $\kappa$ is a true scalar constant. It contains no index $i$, no scene variables, and represents the absolute geometric and electronic photon-gathering capacity of the camera body.
 
+To link this theoretical framework to empirical sensor data (such as measurements from DxOMark or PhotonsToPhotos), we use the hardware conversion gain ($K_{\text{gain}}$) formula:
+
+$$K_{\text{gain}} = \frac{2^{\text{Bits}} - 1}{\text{FWC}}$$
+
+Where:
+*   $\text{FWC}$ denotes the physical Full-Well Capacity of the sensor.
+*   $\text{Bits}$ denotes the native Bit-depth of the camera-specific ADC.
+
+By substituting this into the global kappa equation, we establish a direct, quantifiable anchor between absolute quantum limits and discrete digital clipping states:
+
+$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot \text{FWC}}{4 \cdot h \cdot c \cdot (2^{\text{Bits}} - 1)}$$
+
+
 ### 6. Final Synthesis to Equation (1)
 By coupling the spectral scaling factor $\gamma_i$ with the environmental scene radiance $L_i$, we define the **effective scene radiance** $L_{\text{eff}, i}$ that effectively drives the sensor response for that channel:
 
