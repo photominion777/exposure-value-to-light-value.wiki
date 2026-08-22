@@ -180,9 +180,6 @@ This workflow perfectly resolves the classic ETTR dilemma: The histogram visuall
 
 We start with a scene emitting a continuous spectral radiance $L(\lambda)$ in $\text{W} \cdot \text{m}^{-2} \cdot \text{sr}^{-1} \cdot \text{nm}^{-1}$. This radiation first passes through the camera lens, characterized by an f-number $N$ and an optical transmission factor $\tau_{\text{optics}}$. It is then modulated by the transmission curve $T_i(\lambda)$ of the Color Filter Array (CFA) before reaching the single pixel's geometric area $A_{\text{pixel}}$. As a result, the total optical power $\Phi_i$ (in Watts) within the spectral band of channel $i$ is given by:
 
-$$\Phi_i = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot N^2} \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \, d\lambda$$
-
-
 $$\Phi_i = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot N^2} \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
 
 ### 2. Transition to Quantum Physics (Photon Flow to Photoelectrons)
