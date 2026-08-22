@@ -200,15 +200,21 @@ To match this physical reality with the core framework, we define the true envir
 $$L_i = \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \, d\lambda$$
 
 ### 4. The Effective Quantum Yield ($QY_{\text{eff}, i}$) and Spectral Scaling ($\gamma_i$)
-The ratio of the spectral integrals yields the Effective Quantum Yield for each channel, which is independent of absolute scene intensity because the scaling factor of the scene brightness cancels out perfectly:
+To demonstrate why the system normalization remains entirely independent of absolute scene brightness, we break down the continuous scene radiance $L(\lambda)$ into a scalar representing the absolute intensity $I_{\text{scene}}$ and a normalized function representing the relative spectral distribution profile $s(\lambda)$:
 
-$$QY_{\text{eff}, i} = \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \, d\lambda}$$
+$$L(\lambda) = I_{\text{scene}} \cdot s(\lambda)$$
+
+Substituting this identity into the continuous ratio yields the Effective Quantum Yield for channel $i$. Because $I_{\text{scene}}$ is a constant multiplier, it can be pulled out of both the numerator and denominator integrals, canceling out perfectly:
+
+$$QY_{\text{eff}, i} = \frac{\int_{\text{Channel } i} I_{\text{scene}} \cdot s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda}{\int_{\text{Channel } i} I_{\text{scene}} \cdot s(\lambda) \cdot T_i(\lambda) \, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \, d\lambda}$$
+
+This rigorous step mathematically proves that $QY_{\text{eff}, i}$ is invariant to changes in scene lighting levels and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
 
 To isolate a truly universal, channel-independent constant $\kappa$, we define a global hardware reference yield $QY_{\text{max}}$ based on a target reference wavelength (e.g., $\lambda_0 = 550$ nm) and the maximum quantum efficiency of the bare silicon ($QE_{\text{max}}$):
 
 $$QY_{\text{max}} = \lambda_0 \cdot QE_{\text{max}}$$
 
-This allows us to express each channel's effective yield as a product of this global reference and a dimensionless, channel-specific scaling factor $\gamma_i$:
+This allows us to express each channel's effective yield as a product of this global hardware baseline and a dimensionless, channel-specific scaling factor $\gamma_i$:
 
 $$QY_{\text{eff}, i} = QY_{\text{max}} \cdot \gamma_i \quad \text{where} \quad \gamma_i = \frac{QY_{\text{eff}, i}}{QY_{\text{max}}}$$
 
