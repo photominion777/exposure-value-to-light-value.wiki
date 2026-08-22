@@ -208,7 +208,7 @@ Breaking down the continuous scene radiance $L(\lambda)$ into a scalar represent
 
 $$L(\lambda) = I_{\text{scene}} \cdot s(\lambda)$$
 
-we can substitute this into $EQE_{\text{eff}, i}$, allowing to pull out the constant multiplier $I_{\text{scene}}$ out of both the numerator and denominator integrals, and thus cancelling out perfectly:
+we can substitute this into $EQE_{\text{eff}, i}$ allowing us to pull out the constant multiplier $I_{\text{scene}}$ out of both the numerator and denominator integrals, and thus cancelling out perfectly:
 
 $$EQE_{\text{eff}, i} =\frac{\zeta_i}{\mu_i} = \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \\, d\lambda}$$
 
