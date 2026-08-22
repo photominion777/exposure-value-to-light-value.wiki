@@ -193,7 +193,7 @@ $$\mu_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cd
 ### 3. The Digital Signal Equation
 To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the camera applies the ISO amplification factor $G(S)$ and divides the electronic charge by the digital conversion factor $K_{\text{gain}}$ (electrons per DN):
 
-$$Y_i = \mu_i \cdot \frac{G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2}$$
+$$Y_i = \mu_i \cdot \frac{G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2} =  \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i}) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2}  $$
 
 Here, $L_i$ is the true environmental scene radiance as the raw incoming light integrated over the channel filter's passband before entering the camera optics:
 
