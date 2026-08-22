@@ -174,7 +174,7 @@ This workflow perfectly resolves the classic ETTR dilemma: The histogram visuall
 
 ---
 
-## Physical Appendix: Derivation of Equation (1) and Spectral Characterization of $\kappa$
+## Physical Appendix: Derivation of Equation (1) and the Isolation of the Hardware Constant $\kappa$
 
 ### 1. The Optical Power on Pixel Level (The Camera Equation)
 
