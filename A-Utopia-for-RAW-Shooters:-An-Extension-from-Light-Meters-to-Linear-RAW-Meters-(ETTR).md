@@ -176,29 +176,48 @@ This workflow perfectly resolves the classic ETTR dilemma: The histogram visuall
 
 ## Physical Appendix: Derivation of Equation (1) and of the Hardware Constant $\kappa$
 
+### 4. Mathematical Integration over the Spectral Domain ($\Lambda$)
+
+To maintain absolute radiometric precision, the generation of photoelectrons ($\mu_i$) for each color channel $i \in \{R, G, B\}$ must be modeled as a continuous integration over the active wavelength spectrum ($\Lambda$, typically $380\text{ nm}$ to $780\text{ nm}$). 
+
+The channel index $i$ determines the specific transmission curve $T_{\text{CFA}, i}(\lambda)$ of the Color Filter Array, while the integration itself evaluates the particle nature of the incoming photons across the spectral band:
+
+$$\mu_i = A_{\text{pixel}} \cdot \Delta t \cdot \int_{\Lambda} E_{\text{scene}}(\lambda) \cdot T_{\text{CFA}, i}(\lambda) \cdot QE(\lambda) \cdot \frac{\lambda}{h \cdot c} \, d\lambda$$
+
+Where:
+*   $\Lambda$: The spectral domain of light wavelengths ($\lambda$)
+*   $E_{\text{scene}}(\lambda)$: The spectral irradiance hitting the sensor plane
+*   $T_{\text{CFA}, i}(\lambda)$: The spectral transmittance of the specific color channel filter
+*   $QE(\lambda)$: The absolute quantum efficiency of the silicon substrate
+*   $\frac{\lambda}{h \cdot c}$: The physical transformation scaling energy ($J$) into discrete photon counts
+
+
+
 ### 1. The Optical Power on Pixel Level (The Camera Equation)
 
-We start with a scene emitting a continuous spectral radiance $L(\lambda)$ in $\text{W} \cdot \text{m}^{-2} \cdot \text{sr}^{-1} \cdot \text{nm}^{-1}$. This radiation first passes through the camera lens, characterized by an f-number $N$ and an optical transmission factor $\tau_{\text{optics}}$. It is then modulated by the transmission curve $T_i(\lambda)$ of the Color Filter Array (CFA) before reaching the single pixel's geometric area $A_{\text{pixel}}$. As a result, the total optical power $\Phi_i$ (in Watts) within the spectral band of channel $i$ is given by:
+We start with a scene emitting a continuous spectral radiance $L(\lambda)$ in $\text{W} \cdot \text{m}^{-2} \cdot \text{sr}^{-1} \cdot \text{nm}^{-1}$. This radiation first passes through the camera lens, characterized by an f-number $N$ and an optical transmission factor $\tau_{\text{optics}}$. It is then modulated by the transmission curve $T_i(\lambda)$ of the Color Filter Array (CFA) before reaching the single pixel's geometric area $A_{\text{pixel}}$. As a result, the total optical power $\Phi_i$ (in Watts) for each channel $i \in \{R, G, B\}$ is given by:
 
-$$\Phi_i = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot N^2} \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
+$$\Phi_i = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot N^2} \int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
+
+where $\Lambda$ is the active wavelength spectrum, typically $380\text{ nm}$ to $780\text{ nm}$. 
 
 ### 2. Transition to Quantum Physics (Photon Flow to Photoelectrons)
 The expected number of photons hitting the sensor surface per second per channel is given by
 
-$$\zeta_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda$$
+$$\zeta_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda$$
 
 To convert the energy flux into the discrete, countable mean number of generated photoelectrons ($\mu_i$), we divide the continuous spectral energy by the energy of an individual photon at wavelength $\lambda$ using the Planck-Einstein relation $E_{\text{photon}}(\lambda) = \frac{h \cdot c}{\lambda}$. Multiplying this by the exposure time $t$ and the internal quantum efficiency of the bare silicon sensor $QE_{\text{silicon}}(\lambda)$ yields the expected charge before amplification:
 
-$$\mu_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda$$
+$$\mu_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda$$
 
 ### 3. The Digital Signal Equation
 To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the camera applies the ISO amplification factor $G(S)$ and divides the electronic charge by the digital conversion factor $K_{\text{gain}}$ (electrons per DN):
 
-$$Y_i = \mu_i \cdot \frac{G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2} =  \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i}\right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2}  $$
+$$Y_i = \mu_i \cdot \frac{G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2} =  \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i}\right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2}  $$
 
 Here, $L_i$ is the true environmental scene radiance as the raw incoming light integrated over the channel filter's passband before entering the camera optics:
 
-$$L_i = \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
+$$L_i = \int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
 
 ### 4. The Effective External Quantum Efficiency ($EQE_{\text{eff}, i}$) and Spectral Scaling ($\gamma_i$)
 Conceptually, the Effective External Quantum Efficiency represents the net conversion efficiency of the specific sensor channel, defined as:
@@ -211,7 +230,7 @@ $$L(\lambda) = I_{\text{scene}} \cdot s(\lambda)$$
 
 we can substitute this into $EQE_{\text{eff}, i}$, allowing us to pull the constant multiplier $I_{\text{scene}}$ out of both the numerator and denominator integrals, thus cancelling it out perfectly:
 
-$$EQE_{\text{eff}, i} =\frac{\mu_i}{\zeta_i} = \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \\, d\lambda}$$
+$$EQE_{\text{eff}, i} =\frac{\mu_i}{\zeta_i} = \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} = \frac{\int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \\, d\lambda}$$
 
 This shows: $EQE_{\text{eff}, i}$ is invariant to changes in scene lighting levels $I_{\text{scene}}$ and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
 
