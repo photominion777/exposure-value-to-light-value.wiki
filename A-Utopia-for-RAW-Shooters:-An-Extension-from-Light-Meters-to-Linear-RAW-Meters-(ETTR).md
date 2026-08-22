@@ -208,7 +208,7 @@ Substituting this identity into the continuous ratio yields the Effective Quantu
 
 $$QY_{\text{eff}, i} = \frac{\int_{\text{Channel } i} I_{\text{scene}} \cdot s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda}{\int_{\text{Channel } i} I_{\text{scene}} \cdot s(\lambda) \cdot T_i(\lambda) \, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \, d\lambda}$$
 
-This rigorous step mathematically proves that $QY_{\text{eff}, i}$ is invariant to changes in scene lighting levels and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
+This step proves that $QY_{\text{eff}, i}$ is invariant to changes in scene lighting levels and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
 
 To isolate a truly universal, channel-independent constant $\kappa$, we define a global hardware reference yield $QY_{\text{max}}$ based on a target reference wavelength (e.g., $\lambda_0 = 550$ nm) and the maximum quantum efficiency of the bare silicon ($QE_{\text{max}}$):
 
