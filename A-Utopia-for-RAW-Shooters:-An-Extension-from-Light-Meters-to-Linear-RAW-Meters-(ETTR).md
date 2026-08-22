@@ -210,7 +210,7 @@ $$L(\lambda) = I_{\text{scene}} \cdot s(\lambda)$$
 
 Substituting this identity into the continuous ratio yields the mathematical definition of the Effective Quantum Yield for channel $i$. Because $I_{\text{scene}}$ is a constant multiplier, it can be pulled out of both the numerator and denominator integrals, canceling out perfectly:
 
-$$QY_{\text{eff}, i} = \frac{\int_{\text{Channel } i} I_{\text{scene}} \cdot s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} I_{\text{scene}} \cdot s(\lambda) \cdot T_i(\lambda) \\, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \\, d\lambda}$$
+$$QY_{\text{eff}, i} = \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \\, d\lambda}$$
 
 This step mathematically proves that $QY_{\text{eff}, i}$ is invariant to changes in scene lighting levels and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
 
