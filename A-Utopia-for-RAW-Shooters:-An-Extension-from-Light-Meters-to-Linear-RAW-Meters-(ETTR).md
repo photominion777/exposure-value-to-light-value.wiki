@@ -214,8 +214,7 @@ $$QY_{\text{eff}, i} = \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lamb
 
 This step mathematically proves that $QY_{\text{eff}, i}$ is invariant to changes in scene lighting levels and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
 
-To isolate a truly universal, channel-independent constant $\kappa$, we define a global hardware reference yield $QY_{\text{max}}$ based on a target reference wavelength (e.g., $\lambda_0 = 550$ nm) and the maximum quantum efficiency of the bare silicon $$QE_{\text{max}} = \max_{\lambda} \left( QE_{\text{silicon}}(\lambda) \right)$$
-:
+To isolate a truly universal, channel-independent constant $\kappa$, we define a global hardware reference yield $QY_{\text{max}}$ based on a target reference wavelength (e.g., $\lambda_0 = 550$ nm) and the maximum quantum efficiency of the bare silicon $$QE_{\text{max}} = \max_{\lambda} \left( QE_{\text{silicon}}(\lambda) \right)$$:
 
 $$QY_{\text{max}} = \lambda_0 \cdot QE_{\text{max}}$$
 
