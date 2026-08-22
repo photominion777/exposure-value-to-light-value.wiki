@@ -202,7 +202,7 @@ $$L_i = \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
 ### 4. The Effective External Quantum Efficiency ($EQE_{\text{eff}, i}$) and Spectral Scaling ($\gamma_i$)
 Conceptually, the Effective External Quantum Efficiency represents the net conversion efficiency of the specific sensor channel, defined as:
 
-$$EQE_{\text{eff}, i} = \frac{\zeta_i}{\mu_i}=\frac{\text{Number of collected electrons per second per channel}}{\text{Number of photons hitting the sensor surface per second per channel}}$$
+$$EQE_{\text{eff}, i} = \frac{\mu_i}{\zeta_i}=\frac{\text{Number of collected electrons per second per channel}}{\text{Number of photons hitting the sensor surface per second per channel}}$$
 
 Breaking down the continuous scene radiance $L(\lambda)$ into a scalar representing the absolute intensity $I_{\text{scene}}$ and a normalized function representing the relative spectral distribution profile $s(\lambda)$
 
@@ -210,7 +210,7 @@ $$L(\lambda) = I_{\text{scene}} \cdot s(\lambda)$$
 
 we can substitute this into $EQE_{\text{eff}, i}$ allowing us to pull out the constant multiplier $I_{\text{scene}}$ out of both the numerator and denominator integrals, and thus cancelling out perfectly:
 
-$$EQE_{\text{eff}, i} =\frac{\zeta_i}{\mu_i} = \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \\, d\lambda}$$
+$$EQE_{\text{eff}, i} =\frac{\mu_i}{\zeta_i} = \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \\, d\lambda}$$
 
 This shows: $EQE_{\text{eff}, i}$ is invariant to changes in scene lighting levels and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
 
