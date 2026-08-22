@@ -182,7 +182,7 @@ We start with a scene emitting a continuous spectral radiance $L(\lambda)$ in $\
 
 $$\Phi_i = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot N^2} \int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
 
-where $\Lambda$ is the active wavelength spectrum (typically $380\text{ nm}$ to $780\text{ nm}$). 
+where $\Lambda$ is the active wavelength range (typically $380\text{ nm}$ to $780\text{ nm}$). 
 
 ### 2. Transition to Quantum Physics (Photon Flow to Photoelectrons)
 The expected number of photons hitting the sensor surface per second per channel is given by
