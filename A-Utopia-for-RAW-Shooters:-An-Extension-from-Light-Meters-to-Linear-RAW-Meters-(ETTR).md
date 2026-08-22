@@ -174,7 +174,7 @@ This workflow perfectly resolves the classic ETTR dilemma: The histogram visuall
 
 ---
 
-## Physical Appendix: Derivation and Spectral Characterization of $\kappa$  passes through a lens with an f-number $N$ reaching a single pixel's geometric area 
+## Physical Appendix: Derivation of Equation (1) and Spectral Characterization of $\kappa$
 
 ### 1. The Optical Power on Pixel Level (The Camera Equation)
 
