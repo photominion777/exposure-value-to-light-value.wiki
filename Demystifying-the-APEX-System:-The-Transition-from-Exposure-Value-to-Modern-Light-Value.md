@@ -12,7 +12,7 @@ Scope: This framework and simulation strictly model the internal, automated in-c
 
 For optimal exposure, modern cameras provide three adjustable parameters: the aperture f-number ($N$), the exposure time or shutter speed ($t$), and the ISO speed ($S$, ISO arithmetic speed / film speed).
 
-Using the reflected-light meter calibration constant $K$ and the luminance $L$, the equilibrium condition for optimal camera settings under a given ambient average brightness $L$ and a given ISO speed $S$ is defined as:
+Using the reflected-light meter calibration constant $K$, the equilibrium condition for optimal camera settings under a given ambient average brightness $L$ and a given ISO speed $S$ is defined as:
 
 $$\frac{N^2}{t} = \frac{S}{K} \cdot L \quad (1)$$
 
