@@ -94,6 +94,19 @@ $$\Delta y_{\text{Display}} = \Delta y_{\text{ETTR}} - EC_{\text{user}} \quad (6
 For instance, if the user dials in $\(EC_{\text{user}} = +1.5\)$, the meter will display `-1.5` when the sensor hits perfect ETTR $\(\Delta y_{\text{ETTR}} = 0\)$. To zero out the meter scale $\(\Delta y_{\text{Display}} = 0\)$, the camera or photographer must increase exposure parameters by 1.5 stops—knowingly and predictably blowing out the least important highlights by exactly 1.5 stops to maximize shadow details.
 
 ---
+### Integrating a Resource-Efficient "Snapshot" Metering Engine
+
+A common architectural objection from hardware engineers regarding continuous RAW evaluation during live view is the computational overhead of parsing multi-megapixel raw channels in every single sensor read cycle. This framework bypasses the processing bottleneck entirely by decoupling the real-time execution loop into a two-stage asynchronous pipeline:
+
+$$\Delta y_{\text{Display}} = (e_{\text{peak}} - av + tv + sv_{\text{raw}}) - y_{\text{sat}} - EC_{\text{user}}$$
+
+By isolating the scene-dependent light distribution through an initial, discrete RAW scanning pulse, the maximum scene radiance parameter ($e_{\text{peak}}$) is locked into memory as a static scalar constant. 
+
+From that moment onward, as the user dynamically manipulates the physical aperture ($av$), shutter speed ($tv$), or analog sensor amplification ($sv_{\text{raw}}$), the camera engine **does not need to recalculate** or redraw the full image data distribution array. Instead, the viewfinder metering indicator ($\Delta y_{\text{Display}}$) evaluates the changes through pure scalar APEX arithmetic. 
+
+This hybrid loop delivers instantaneous real-time updates at the native EVF frame rate with zero latency, entirely avoiding thermal compounding, processing congestion, or unnecessary battery drainage.
+
+---
 
 ## Interacting with the Framework (Live Simulation)
 
@@ -127,20 +140,6 @@ You can actively reverse-engineer and observe this phenomenon by using the simul
 **The Result:** The moment the needle hits zero, look at the absolute hardware matrix in the terminal: the **ADC Range Utilization explodes to 800%**, driving the sensor deep into catastrophic clipping. 
 
 Conversely, if a conventional camera face-value reading shows a "perfectly balanced" exposure at `1/125s`, your signal is actually pinned down at that regulatory 12.5% mark—meaning that classic metering logic forces an artificial **8x linear space misallocation**, leaving 87.5% of your sensor's physical electron capacity completely unutilized in the shadows.
-
-
----
-### Integrating a Resource-Efficient "Snapshot" Metering Engine
-
-A common architectural objection from hardware engineers regarding continuous RAW evaluation during live view is the computational overhead of parsing multi-megapixel raw channels in every single sensor read cycle. This framework bypasses the processing bottleneck entirely by decoupling the real-time execution loop into a two-stage asynchronous pipeline:
-
-$$\Delta y_{\text{Display}} = (e_{\text{peak}} - av + tv + sv_{\text{raw}}) - y_{\text{sat}} - EC_{\text{user}}$$
-
-By isolating the scene-dependent light distribution through an initial, discrete RAW scanning pulse, the maximum scene radiance parameter ($e_{\text{peak}}$) is locked into memory as a static scalar constant. 
-
-From that moment onward, as the user dynamically manipulates the physical aperture ($av$), shutter speed ($tv$), or analog sensor amplification ($sv_{\text{raw}}$), the camera engine **does not need to recalculate** or redraw the full image data distribution array. Instead, the viewfinder metering indicator ($\Delta y_{\text{Display}}$) evaluates the changes through pure scalar APEX arithmetic. 
-
-This hybrid loop delivers instantaneous real-time updates at the native EVF frame rate with zero latency, entirely avoiding thermal compounding, processing congestion, or unnecessary battery drainage.
 
 ---
 
