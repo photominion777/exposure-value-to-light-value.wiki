@@ -195,7 +195,7 @@ To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the 
 
 $$Y_i = \mu_i \cdot \frac{G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2}$$
 
-To match this physical reality with the core framework, we define the true environmental scene radiance $L_i$ as the raw incoming light integrated over the channel filter's passband before entering the camera optics:
+Here, $L_i$ is the true environmental scene radiance as the raw incoming light integrated over the channel filter's passband before entering the camera optics:
 
 $$L_i = \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
 
