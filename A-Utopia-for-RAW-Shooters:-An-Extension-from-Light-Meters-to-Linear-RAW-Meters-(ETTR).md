@@ -108,7 +108,8 @@ To witness this mathematical framework in action, you can run the interactive **
 3. Choose the external lighting conditions with the lighting slider.
 4. Adjust camera parameters: aperture, shutter, ISO and artistic bias. 
 
-Remark: Observe how the system evaluates the 18% mid-gray target versus the scene peak, demonstrating why classic light meters force a massive 800% waste of linear RAW headroom when trying to meter for pure highlight protection.
+Remark: Observe how the system evaluates the 18% mid-gray target versus the scene peak, demonstrating why classic light meters force a massive 8x (800%) misallocation of linear RAW space, leaving 87.5% of the sensor's physical capacity completely unutilized.
+
 
 ---
 ### Integrating a Resource-Efficient "Snapshot" Metering Engine
