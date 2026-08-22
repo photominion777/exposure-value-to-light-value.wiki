@@ -23,6 +23,6 @@ The goal of this project is to deconstruct how camera firmware works behind the 
 ## 💻 Interactive Simulations
 Both frameworks feature dedicated, real-time Python simulations with interactive control sliders. You can launch them directly inside your browser via Google Colab through the links provided within each specific article.
 
-👉 Light-Meter Simulation **[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/photominion777/exposure-value-to-light-value/blob/main/light-meter/Light_Meter_Simulation.ipynb)**
+Light-Meter Simulation: 👉 **[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/photominion777/exposure-value-to-light-value/blob/main/light-meter/Light_Meter_Simulation.ipynb)**
 
-👉 Raw-Meter Simulation **[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/photominion777/exposure-value-to-light-value/blob/main/raw-meter/RAW_Meter_Simulation.ipynb)**
+RAW-Meter Simulation: 👉 **[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/photominion777/exposure-value-to-light-value/blob/main/raw-meter/RAW_Meter_Simulation.ipynb)**
