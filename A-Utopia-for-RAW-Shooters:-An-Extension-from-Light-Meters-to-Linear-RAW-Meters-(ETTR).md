@@ -199,33 +199,33 @@ To match this physical reality with the core framework, we define the true envir
 
 $$L_i = \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
 
-### 4. The Effective Quantum Yield ($QY_{\text{eff}, i}$) and Spectral Scaling ($\gamma_i$)
-Conceptually, the Effective Quantum Yield represents the physical conversion efficiency of the sensor channel, defined as:
+### 4. The Effective External Quantum Efficiency ($EQE_{\text{eff}, i}$) and Spectral Scaling ($\gamma_i$)
+Conceptually, the Effective External Quantum Efficiency represents the net conversion efficiency of the specific sensor channel, defined as:
 
-$$QY_{\text{eff}, i} = \frac{\text{Number of collected electrons per second per channel}}{\text{Number of incoming photons per second per channel}}$$
+$$EQE_{\text{eff}, i} = \frac{\text{Number of collected electrons per second per channel}}{\text{Number of photons hitting the sensor surface per second per channel}}$$
 
-To demonstrate why the system normalization remains entirely independent of absolute scene brightness, we break down the continuous scene radiance $L(\lambda)$ into a scalar representing the absolute intensity $I_{\text{scene}}$ and a normalized function representing the relative spectral distribution profile $s(\lambda)$:
+To demonstrate why this system normalization remains entirely independent of absolute scene brightness, we break down the continuous scene radiance $L(\lambda)$ into a scalar representing the absolute intensity $I_{\text{scene}}$ and a normalized function representing the relative spectral distribution profile $s(\lambda)$:
 
 $$L(\lambda) = I_{\text{scene}} \cdot s(\lambda)$$
 
-Substituting this identity into the continuous ratio yields the mathematical definition of the Effective Quantum Yield for channel $i$. Because $I_{\text{scene}}$ is a constant multiplier, it can be pulled out of both the numerator and denominator integrals, canceling out perfectly:
+Substituting this identity into the continuous ratio yields the mathematical definition of the Effective External Quantum Efficiency for channel $i$. Because $I_{\text{scene}}$ is a constant multiplier, it can be pulled out of both the numerator and denominator integrals, canceling out perfectly:
 
-$$QY_{\text{eff}, i} = \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \\, d\lambda}$$
+$$EQE_{\text{eff}, i} = \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \\, d\lambda}$$
 
-This step mathematically proves that $QY_{\text{eff}, i}$ is invariant to changes in scene lighting levels and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
+This step proves that $EQE_{\text{eff}, i}$ is invariant to changes in scene lighting levels and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
 
-To isolate a truly universal, channel-independent constant $\kappa$, we define a global hardware reference yield $QY_{\text{max}}$ based on a target reference wavelength (e.g., $\lambda_0 = 550$ nm) and the maximum quantum efficiency of the bare silicon $QE_{\text{max}} = \max_{\lambda}  QE_{\text{silicon}}(\lambda)$:
+To isolate a truly universal, channel-independent constant $\kappa$, we introduce the absolute peak quantum efficiency of the bare silicon substrate $QE_{\text{max}}$:
 
-$$QY_{\text{max}} = \lambda_0 \cdot QE_{\text{max}}$$
+$$QE_{\text{max}} = \max_{\lambda} \left( QE_{\text{silicon}}(\lambda) \right)$$
 
-This allows us to express each channel's effective yield as a product of this global hardware baseline and a dimensionless, channel-specific scaling factor $\gamma_i$:
+This allows us to express each channel's integrated effective efficiency as a product of this global hardware baseline and a dimensionless, channel-specific scaling factor $\gamma_i$:
 
-$$QY_{\text{eff}, i} = QY_{\text{max}} \cdot \gamma_i \quad \text{where} \quad \gamma_i = \frac{QY_{\text{eff}, i}}{QY_{\text{max}}}$$
+$$EQE_{\text{eff}, i} = QE_{\text{max}} \cdot \gamma_i \quad \text{where} \quad \gamma_i = \frac{EQE_{\text{eff}, i}}{QE_{\text{max}}}$$
 
 ### 5. Mathematical Isolation of the Universal System Constant $\kappa$
 By substituting this separation back into the digital signal equation, we group all universal, channel-independent hardware and physical constants together to define the absolute system constant $\kappa$:
 
-$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QY_{\text{max}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}}$$
+$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}}$$
 
 This $\kappa$ is a true scalar constant. It contains no index $i$, no scene variables, and represents the absolute geometric and electronic photon-gathering capacity of the camera body.
 
