@@ -119,19 +119,8 @@ To witness this mathematical framework in action, you can run the interactive **
 3. Choose the external lighting conditions with the lighting slider.
 4. Adjust camera parameters: aperture, shutter, ISO and artistic bias. 
 
-**Remark**: Observe how the system evaluates the 18% mid-gray target versus the scene peak, demonstrating why classic light meters force a massive 8x misallocation of linear RAW space, leaving 87.5% of the sensor's physical capacity completely unutilized, by executing the simulation experiment below.
+**Remark**: Observe how the system evaluates the 18% mid-gray target versus the scene peak, demonstrating why classic light meters force a massive 8x misallocation of linear RAW space, leaving 87.5% of the sensor's physical capacity completely unutilized.
 
-## Why Conventional Light Meters Waste 8x Headroom (The RAW-Meter Simulation Experiment)
-
-Standard light meters based on ISO 12232 map an 18% mid-gray target to roughly **12.5% of the sensor's linear capacity**, leaving massive headroom unutilized.
-
-### Simulating a Classic Light Meter
-
-1. **Set Baseline:** Enter Sunny-16 values (`Radiance: 4096`, `f/16`, `1/125s`, `ISO 100`, `EC: 0.0`) to achieve **100.0% ADC Range Utilization**.
-2. **Apply Legacy Offset:** Set **Artistic Bias (EC)** to **`-3.00 stops`** to simulate conventional calibration. The needle jumps to `+3.00 f-stops`.
-3. **Compensate Exposure:** Adjust the shutter speed to `1/1000s` to bring the meter back to `0.00`.
-
-**The Result:** The **ADC Range Utilization drops to 12.5%**, proving that traditional meters waste 8x linear RAW headroom (87.5% unused sensor capacity).
 
 ---
 
