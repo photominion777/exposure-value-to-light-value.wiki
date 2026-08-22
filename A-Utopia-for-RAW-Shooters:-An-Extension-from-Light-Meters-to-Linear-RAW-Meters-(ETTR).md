@@ -176,23 +176,6 @@ This workflow perfectly resolves the classic ETTR dilemma: The histogram visuall
 
 ## Physical Appendix: Derivation of Equation (1) and of the Hardware Constant $\kappa$
 
-### 4. Mathematical Integration over the Spectral Domain ($\Lambda$)
-
-To maintain absolute radiometric precision, the generation of photoelectrons ($\mu_i$) for each color channel $i \in \{R, G, B\}$ must be modeled as a continuous integration over the active wavelength spectrum ($\Lambda$, typically $380\text{ nm}$ to $780\text{ nm}$). 
-
-The channel index $i$ determines the specific transmission curve $T_{\text{CFA}, i}(\lambda)$ of the Color Filter Array, while the integration itself evaluates the particle nature of the incoming photons across the spectral band:
-
-$$\mu_i = A_{\text{pixel}} \cdot \Delta t \cdot \int_{\Lambda} E_{\text{scene}}(\lambda) \cdot T_{\text{CFA}, i}(\lambda) \cdot QE(\lambda) \cdot \frac{\lambda}{h \cdot c} \, d\lambda$$
-
-Where:
-*   $\Lambda$: The spectral domain of light wavelengths ($\lambda$)
-*   $E_{\text{scene}}(\lambda)$: The spectral irradiance hitting the sensor plane
-*   $T_{\text{CFA}, i}(\lambda)$: The spectral transmittance of the specific color channel filter
-*   $QE(\lambda)$: The absolute quantum efficiency of the silicon substrate
-*   $\frac{\lambda}{h \cdot c}$: The physical transformation scaling energy ($J$) into discrete photon counts
-
-
-
 ### 1. The Optical Power on Pixel Level (The Camera Equation)
 
 We start with a scene emitting a continuous spectral radiance $L(\lambda)$ in $\text{W} \cdot \text{m}^{-2} \cdot \text{sr}^{-1} \cdot \text{nm}^{-1}$. This radiation first passes through the camera lens, characterized by an f-number $N$ and an optical transmission factor $\tau_{\text{optics}}$. It is then modulated by the transmission curve $T_i(\lambda)$ of the Color Filter Array (CFA) before reaching the single pixel's geometric area $A_{\text{pixel}}$. As a result, the total optical power $\Phi_i$ (in Watts) for each channel $i \in \{R, G, B\}$ is given by:
