@@ -188,16 +188,16 @@ $$\Phi_i = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot 
 ### 2. Transition to Quantum Physics (Photon Flow to Photoelectrons)
 To convert the energy flux into the discrete, countable mean number of generated photoelectrons ($\mu_i$), we divide the continuous spectral energy by the energy of an individual photon at wavelength $\lambda$ using the Planck-Einstein relation $E_{\text{photon}}(\lambda) = \frac{h \cdot c}{\lambda}$. Multiplying this by the exposure time $t$ and the internal quantum efficiency of the bare silicon sensor $QE_{\text{silicon}}(\lambda)$ yields the expected charge before amplification:
 
-$$\mu_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda$$
+$$\mu_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda$$
 
 ### 3. Integrating the Digital Conversion and Defining Environmental Radiance
 To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the camera applies the ISO amplification factor $G(S)$ and divides the electronic charge by the digital conversion factor $K_{\text{gain}}$ (electrons per DN):
 
-$$Y_i = \mu_i \cdot \frac{G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda \right) \cdot \frac{t \cdot G(S)}{N^2}$$
+$$Y_i = \mu_i \cdot \frac{G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda \right) \cdot \frac{t \cdot G(S)}{N^2}$$
 
 To match this physical reality with the core framework, we define the true environmental scene radiance $L_i$ as the raw incoming light integrated over the channel filter's passband before entering the camera optics:
 
-$$L_i = \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \, d\lambda$$
+$$L_i = \int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
 
 ### 4. The Effective Quantum Yield ($QY_{\text{eff}, i}$) and Spectral Scaling ($\gamma_i$)
 To demonstrate why the system normalization remains entirely independent of absolute scene brightness, we break down the continuous scene radiance $L(\lambda)$ into a scalar representing the absolute intensity $I_{\text{scene}}$ and a normalized function representing the relative spectral distribution profile $s(\lambda)$:
@@ -206,7 +206,7 @@ $$L(\lambda) = I_{\text{scene}} \cdot s(\lambda)$$
 
 Substituting this identity into the continuous ratio yields the Effective Quantum Yield for channel $i$. Because $I_{\text{scene}}$ is a constant multiplier, it can be pulled out of both the numerator and denominator integrals, canceling out perfectly:
 
-$$QY_{\text{eff}, i} = \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \, d\lambda}$$
+$$QY_{\text{eff}, i} = \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \\, d\lambda}$$
 
 This step proves that $QY_{\text{eff}, i}$ is invariant to changes in scene lighting levels and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
 
