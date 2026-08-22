@@ -123,21 +123,15 @@ To witness this mathematical framework in action, you can run the interactive **
 
 ## Why Conventional Light Meters Waste 8x Headroom (The RAW-Meter Simulation Experiment)
 
-To understand why traditional in-camera exposure systems inherently mismanage the linear domain, we must look at the regulatory framework of digital imaging. According to the official international standard **ISO 12232**, a conventional light meter is calibrated to map a standard 18% mid-gray target in the physical world to an operational level of approximately **12.5% to 12.8% of the sensor's linear saturation capacity ($Y_{\text{sat}}$)**. 
+Standard light meters based on ISO 12232 map an 18% mid-gray target to roughly **12.5% of the sensor's linear capacity**, leaving massive headroom unutilized.
 
-Camera manufacturers hardcode this ~3-stop artificial safety cushion into their systems to protect random highlights (like white clothing or clouds) from clipping during automated JPEG processing. However, when a photographer aims for pure highlight protection via ETTR, this rigid legacy baseline results in a massive underutilization of the sensor's physical capabilities.
+### Simulating a Classic Light Meter
 
-### Simulating a Classic Light Meter in this App
+1. **Set Baseline:** Enter Sunny-16 values (`Radiance: 4096`, `f/16`, `1/125s`, `ISO 100`, `EC: 0.0`) to achieve **100.0% ADC Range Utilization**.
+2. **Apply Legacy Offset:** Set **Artistic Bias (EC)** to **`-3.00 stops`** to simulate conventional calibration. The needle jumps to `+3.00 f-stops`.
+3. **Compensate Exposure:** Adjust the shutter speed to `1/1000s` to bring the meter back to `0.00`.
 
-You can actively reverse-engineer and observe this phenomenon by using the simulator to mimic a factory-calibrated camera body:
-
-1. **Set the Baseline:** Input the calibrated Sunny-16 values: `Scene Radiance: 4096`, `Aperture: 16`, `Shutter: 1/125`, `ISO: 100`, and `Artistic Bias (EC): 0.0`. Notice that the **ADC Range Utilization stands at a perfect 100.0%**—meaning the sensor is fully optimized.
-2. **Inject the Factory Gray-Calibration:** Now, shift the **Artistic Bias (EC)** slider to **`+3.00 stops`**. By doing this, you are artificially biasing the system, effectively forcing the RAW meter to simulate the restrictive baseline of a standard 18% gray light meter. Because the operational scale now tracks the deficit toward this artificial target, the viewfinder needle immediately drops to `-3.00 f-stops`.
-3. **The Traditional Response (The Multiplicative Trap):** To bring this biased needle back to the traditional comfort zone of `0.00`, you must physically increase the exposure parameters by three full stops—slowing the shutter speed from `1/125s` to `1/15s`. 
-
-**The Result:** The moment the needle hits zero, look at the absolute hardware matrix in the terminal: the **ADC Range Utilization explodes to 800%**, driving the sensor deep into catastrophic clipping. 
-
-Conversely, if a conventional camera face-value reading shows a "perfectly balanced" exposure at `1/125s`, your signal is actually pinned down at that regulatory 12.5% mark—meaning that classic metering logic forces an artificial **8x linear space misallocation**, leaving 87.5% of your sensor's physical electron capacity completely unutilized in the shadows.
+**The Result:** The **ADC Range Utilization drops to 12.5%**, proving that traditional meters waste 8x linear RAW headroom (87.5% unused sensor capacity).
 
 ---
 
