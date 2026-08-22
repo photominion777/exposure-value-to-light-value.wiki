@@ -44,7 +44,6 @@ Multiplying equation (3) by $\frac{100}{K}$ and applying a base-2 logarithm ($\l
 
 $$LV_{\text{cam}} = LV_{\text{ext}} \quad (4)$$
 
----
 
 ## Additive APEX Components and Exposure Compensation
 
@@ -88,7 +87,7 @@ To re-establish an optimal balance, the photographer or the automated camera sys
 
 Any combination of manual adjustments that yields a net reduction of 2 f-stops across the system successfully restores mathematically optimal light value conditions for the photograph.
 
----
+
 ## 📖 Use the interactive light meter simulation
 To get an intuitive understanding of how the math works behind the scenes:
 
