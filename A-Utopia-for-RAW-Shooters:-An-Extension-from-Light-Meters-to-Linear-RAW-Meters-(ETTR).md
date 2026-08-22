@@ -224,7 +224,7 @@ By coupling the spectral scaling factor $\gamma_i$ with the environmental scene 
 
 $$L_{\text{eff}, i} = \gamma_i \cdot L_i$$
 
-Substituting $\kappa$ and $L_{\text{eff}, i}$ back into the digital signal equation yields your exact, elegant target formula:
+Substituting $\kappa$ and $L_{\text{eff}, i}$ back into the digital signal equation yields formula (1):
 
 $$Y_i = \frac{\kappa \cdot L_{\text{eff}, i} \cdot t \cdot G(S)}{N^2}$$
 
