@@ -30,7 +30,7 @@ However, this conventional setup represents a historical legacy. Because of it, 
 
 > **The Paradigm Shift:** Today, digital ISO has transitioned into a fully dynamic internal system parameter calculated in real-time by the camera's processor. Shifting this variable to the left side of our optimization equation (1) isolates ambient luminance ($L$) as the only true external variable, flawlessly mapping the modern software logic of digital light meters.
 
-Shifting the variable separates the adjustable camera parameters on the left side from the externally given luminance on the right side, thus the updated condition boils down to:
+Shifting the variable separates the adjustable camera parameters on the left side from the externally given average luminance on the right side, thus the updated condition boils down to:
 
 $$\frac{N^2}{t} \cdot \frac{K}{S} = L \quad (3)$$
 
