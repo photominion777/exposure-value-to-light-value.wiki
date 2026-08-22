@@ -208,11 +208,11 @@ To demonstrate why this system normalization remains entirely independent of abs
 
 $$L(\lambda) = I_{\text{scene}} \cdot s(\lambda)$$
 
-Substituting this identity into the continuous ratio yields the mathematical definition of the Effective External Quantum Efficiency for channel $i$. Because $I_{\text{scene}}$ is a constant multiplier, it can be pulled out of both the numerator and denominator integrals, canceling out perfectly:
+Substituting this identity into $EQE_{\text{eff}, i}$, the constant multiplier $I_{\text{scene}}$ can be pulled out of both the numerator and denominator integrals, canceling out perfectly:
 
-$$EQE_{\text{eff}, i} = \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \\, d\lambda}$$
+$$EQE_{\text{eff}, i} =\frac{\zeta_i}{\mu_i} = \frac{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} = \frac{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\text{Channel } i} s(\lambda) \cdot T_i(\lambda) \\, d\lambda}$$
 
-This step proves that $EQE_{\text{eff}, i}$ is invariant to changes in scene lighting levels and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
+This shows: $EQE_{\text{eff}, i}$ is invariant to changes in scene lighting levels and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
 
 To isolate a truly universal, channel-independent constant $\kappa$, we introduce the absolute peak quantum efficiency of the bare silicon substrate $QE_{\text{max}}$:
 
