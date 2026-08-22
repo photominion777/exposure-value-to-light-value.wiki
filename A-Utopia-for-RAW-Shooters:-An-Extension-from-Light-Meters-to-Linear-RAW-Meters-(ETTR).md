@@ -178,11 +178,11 @@ This workflow perfectly resolves the classic ETTR dilemma: The histogram visuall
 
 ### 1. The Optical Power on Pixel Level (The Camera Equation)
 
-We start with a scene emitting a continuous spectral radiance $L(\lambda)$ in $\text{W} \cdot \text{m}^{-2} \cdot \text{sr}^{-1} \cdot \text{nm}^{-1}$. This radiation first passes through the camera lens, characterized by an f-number $N$ and an optical transmission factor $\tau_{\text{optics}}$. It is then modulated by the transmission curve $T_i(\lambda)$ of the Color Filter Array (CFA) before reaching the single pixel's geometric area $A_{\text{pixel}}$. As a result, the total optical power $\Phi_i$ (in Watts) for each channel $i \in \{R, G, B\}$ is given by:
+We start with a scene emitting a continuous spectral radiance $L(\lambda)$ in $\text{W} \cdot \text{m}^{-2} \cdot \text{sr}^{-1} \cdot \text{nm}^{-1}$. This radiation first passes through the camera lens, characterized by an f-number $N$ and an optical transmission factor $\tau_{\text{optics}}$. It is then modulated by the transmission curve $T_i(\lambda)$ of the Color Filter Array (CFA) before reaching the single pixel's geometric area $A_{\text{pixel}}$. As a result, the total optical power $\Phi_i$ (in Watts) for each channel $i \in \\{R, G, B\\}$ is given by:
 
 $$\Phi_i = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot N^2} \int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
 
-where $\Lambda$ is the active wavelength spectrum, typically $380\text{ nm}$ to $780\text{ nm}$. 
+where $\Lambda$ is the active wavelength spectrum (typically $380\text{ nm}$ to $780\text{ nm}$). 
 
 ### 2. Transition to Quantum Physics (Photon Flow to Photoelectrons)
 The expected number of photons hitting the sensor surface per second per channel is given by
