@@ -236,6 +236,7 @@ $$Y_i = \frac{\kappa \cdot L_{\text{eff}, i} \cdot t \cdot G(S)}{N^2}$$
 
 In real-world camera-metering applications, the baseline $\kappa$ is calibrated once against a standard reference illuminant (such as CIE D65), embedding the spectral behavior directly into the firmware layout. This allows the system to treat the framework as a pure, latency-free APEX addition loop during real-time image evaluation.
 
+*Note on Hardware Calibration: In practical physical implementations, the system baseline $\kappa$ is calibrated against an ideal diffuse white reflector under standard CIE D65 illuminance, purposefully treating specular highlights (e.g., direct sun reflections on chrome or glass) as controlled, out-of-bounds clipping events.*
 
 ---
 
