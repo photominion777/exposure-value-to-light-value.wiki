@@ -200,7 +200,7 @@ $$\mu_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cd
 ### 3. The Digital Signal Equation
 To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the camera applies the ISO amplification factor $G(S)$ and divides the electronic charge by the digital conversion factor $K_{\text{gain}}$ (electrons per DN):
 
-$$Y_i = \mu_i \cdot \frac{G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2} =  \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i}\right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2}  $$
+$$Y_i = K_{\text{gain}}\cdot\mu_i \cdot G(S) = \left( \frac{K_{\text{gain}}\cdot \pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c} \cdot \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2} =  \left( \frac{K_{\text{gain}} \cdot \pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c} \cdot \frac{\mu_i}{\zeta_i}\right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2}  $$
 
 Here, $L_i$ is the true environmental scene radiance as the raw incoming light integrated over the channel filter's passband before entering the camera optics:
 
@@ -232,13 +232,13 @@ $$EQE_{\text{eff}, i} = QE_{\text{max}} \cdot \gamma_i \quad \text{where} \quad 
 ### 5. Mathematical Isolation of the Universal System Constant $\kappa$
 By substituting this separation back into the digital signal equation, we group all universal, channel-independent hardware and physical constants together to define the absolute system constant $\kappa$:
 
-$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}}$$
+$$\kappa = \frac{K_{\text{gain}} \cdot \pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}}}{4 \cdot h \cdot c}$$
 
 This $\kappa$ is a true scalar constant. It contains no index $i$, no scene variables, and represents the absolute geometric and electronic photon-gathering capacity of the camera body.
 
 To link this theoretical framework to empirical sensor data (such as measurements from DxOMark or PhotonsToPhotos), we use the hardware conversion gain ($K_{\text{gain}}$) formula:
 
-$$K_{\text{gain}} = \frac{Y_{\text{sat}}}{\text{FWC}}$$
+$$K_{\text{gain}} = \frac{\text{FWC}}{Y_{\text{sat}}}$$
 
 Where:
 *   $\text{FWC}$ denotes the physical Full-Well Capacity of the sensor.
