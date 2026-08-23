@@ -198,13 +198,13 @@ To convert the energy flux into the discrete, countable mean number of generated
 $$\mu_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda$$
 
 ### 3. The Digital Signal Equation
-To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the camera applies the ISO amplification factor $G(S)$ and multiplies the electronic charge by the digital conversion factor $K_{\text{gain}}$ (electrons per DN):
+To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the camera applies the ISO amplification factor $G(S)$ and divides the electronic charge by the digital conversion factor $K_{\text{gain}}$ (electrons per DN):
 
 $$
 \begin{aligned}
-Y_i &= K_{\text{gain}} \cdot \mu_i \cdot G(S) \\
-&= \left( \frac{K_{\text{gain}} \cdot \pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c} \cdot \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \, d\lambda} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2} \\
-&= \left( \frac{K_{\text{gain}} \cdot \pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c} \cdot \frac{\mu_i}{\zeta_i} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2}
+Y_i &= \mu_i \cdot \frac{G(S)}{K_{\text{gain}}} \\
+&= \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \, d\lambda} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2} \\
+&= \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2}
 \end{aligned}
 $$
 
