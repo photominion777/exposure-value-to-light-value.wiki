@@ -246,7 +246,7 @@ Where:
 
 By substituting this into the global kappa equation, we establish a direct, quantifiable anchor between absolute quantum limits and discrete digital clipping states:
 
-$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot \text{FWC}}{4 \cdot h \cdot c \cdot Y_{\text{pixel}}}$$
+$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot \text{FWC}}{4 \cdot h \cdot c \cdot Y_{\text{sat}}}$$
 
 
 ### 6. Final Synthesis to Equation (1)
