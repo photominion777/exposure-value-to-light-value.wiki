@@ -27,7 +27,7 @@ Every image sensor possesses a hard physical ceiling known as the Full-Well Capa
 
 $$Y_{\text{sat}}=2^{\text{Bits}}-1$$
 
-For example, $Y_{\text{sat}}=16,383\\, \text{DN}$ for a standard 14-bit ADC, or 65,535 DN for a high-end 16-bit medium format system. Any signal channel attempting to exceed this fixed hardware wall results in permanent clipping and irreversible data loss.
+For example, $Y_{\text{sat}}=16,383$ DN for a standard 14-bit ADC, or 65,535 DN for a high-end 16-bit medium format system. Any signal channel attempting to exceed this fixed hardware wall results in permanent clipping and irreversible data loss.
 
 ## Additive RAW-APEX Components
 
