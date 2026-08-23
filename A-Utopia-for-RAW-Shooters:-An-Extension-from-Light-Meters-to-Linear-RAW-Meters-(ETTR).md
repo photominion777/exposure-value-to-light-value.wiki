@@ -202,11 +202,12 @@ To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the 
 
 $$
 \begin{aligned}
-Y_i      &= K_{\text{gain}}\cdot\mu_i \cdot G(S)  \\
-         &= \left( \frac{K_{\text{gain}}\cdot \pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c} \cdot \frac{\int_{\Lambda L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2} \\
-         &= \left( \frac{K_{\text{gain}} \cdot \pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c} \cdot \frac{\mu_i}{\zeta_i}\right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2} 
+Y_i &= K_{\text{gain}} \cdot \mu_i \cdot G(S) \\
+&= \left( \frac{K_{\text{gain}} \cdot \pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c} \cdot \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \, d\lambda} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2} \\
+&= \left( \frac{K_{\text{gain}} \cdot \pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c} \cdot \frac{\mu_i}{\zeta_i} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2}
 \end{aligned}
 $$
+
 
 Here, $L_i$ is the true environmental scene radiance as the raw incoming light integrated over the channel filter's passband before entering the camera optics:
 
