@@ -23,7 +23,11 @@ $$Y_i = \frac{\kappa \cdot L_{\text{eff},i} \cdot t \cdot G(S)}{N^2} \quad (1)$$
 
 In this equation, $L_{\text{eff},i}$ represents the channel-specific effective scene radiance actively driving the photodiode response after spectral filtering, $N$ is the lens aperture (f-number), $t$ is the exposure time (shutter speed), and $G(S)$ is the physical analog/digital sensor gain mapped to the selected ISO speed $S$. The parameter $\kappa$ acts as a universal, channel-independent system normalization constant that absorbs all invariant geometric and optical hardware properties of the camera body. For a rigorous derivation of equation (1) and the normalization constant $\kappa$, see the **Physical Appendix** at the bottom of this page.
 
-Every image sensor possesses a hard physical ceiling known as the *Full-Well Capacity*, defining the maximum number of electrons a pixel can hold before spilling over. In the digital space, this absolute saturation limit is represented by a fixed, constant maximum digital number $Y_{\text{sat}}$ (e.g., 16,383 DN for a standard 14-bit analog-to-digital converter). Any signal channel attempting to exceed this fixed hardware wall results in permanent clipping and irreversible data loss.
+Every image sensor possesses a hard physical ceiling known as the Full-Well Capacity, defining the maximum number of electrons a pixel can hold before spilling over. In the digital space, this absolute saturation limit is represented by a fixed, constant maximum digital number $Y_{\text{sat}}$, which is strictly determined by the native bit-depth of the camera's analog-to-digital converter (ADC):
+
+$$Y_{\text{sat}}=2^{\text{Bits}}-1$$
+
+For example, $Y_{\text{sat}}=16,383\\, \text{Bits}$ for a standard 14-bit ADC, or 65,535 DN for a high-end 16-bit medium format system. Any signal channel attempting to exceed this fixed hardware wall results in permanent clipping and irreversible data loss.
 
 ## Additive RAW-APEX Components
 
@@ -53,7 +57,7 @@ $$y_{\text{peak}} = e_{\text{peak}} - av + tv + sv_{\text{raw}} \quad (3)$$
 This framework mathematically highlights why standard in-camera light meters fail RAW shooters:
 
 1. **White Balance Independence:** Standard meters evaluate light *after* the image processor scales the color channels to match a white balance preset (which typically boosts Red and Blue channels significantly). The RAW model evaluates the signal directly at the sensor level. A standard meter will warn you of highlight clipping when the RAW sensor data actually has 1 to 1.5 EV of perfectly usable headroom left.
-2. **The Effective Headroom Limit:** In a standard lightness meter, ISO is treated as a free-floating gain parameter to brighten the final image. In a true RAW meter, however, the digital saturation ceiling remains completely fixed ($Y_{\text{sat}} = 16,383$ DN, or $y_{\text{sat}} = 14$ stops in APEX space). What changes dynamically is the **effective full-well capacity**:
+2. **The Effective Headroom Limit:** In a standard lightness meter, ISO is treated as a free-floating gain parameter to brighten the final image. In a true RAW meter, however, the digital saturation ceiling remains completely fixed ($Y_{\text{sat}} = 16,383$ DN, or $y_{\text{sat}} \approx 14$ stops in APEX space). What changes dynamically is the **effective full-well capacity**:
     * **Analog Gain:** When increasing ISO ($sv_{\text{raw}}$) applies amplification *before* the Analog-to-Digital Converter (ADC), the maximum digital wall ($y_{\text{sat}}$) stays constant, but it is reached at a much lower native electron count. The sensor can physically still hold more electrons, but everything above this new, lower threshold is lost because the amplified signal already clips the ADC. The *effective* highlight headroom $y_{\text{head}}\equiv y_{\text{sat}}-y_{\text{peak}}$ relative to scene radiance shrinks.
     * **Digital Gain:** Conversely, if the amplification occurs purely digitally *after* the ADC (or via metadata tags), the effective full-well capacity and the relation to the fixed digital ceiling ($y_{\text{sat}}$) remain completely unaltered.
 
@@ -234,7 +238,7 @@ This $\kappa$ is a true scalar constant. It contains no index $i$, no scene vari
 
 To link this theoretical framework to empirical sensor data (such as measurements from DxOMark or PhotonsToPhotos), we use the hardware conversion gain ($K_{\text{gain}}$) formula:
 
-$$K_{\text{gain}} = \frac{2^{\text{Bits}} - 1}{\text{FWC}}$$
+$$K_{\text{gain}} = \frac{Y_{\text{sat}}}{\text{FWC}}$$
 
 Where:
 *   $\text{FWC}$ denotes the physical Full-Well Capacity of the sensor.
@@ -242,7 +246,7 @@ Where:
 
 By substituting this into the global kappa equation, we establish a direct, quantifiable anchor between absolute quantum limits and discrete digital clipping states:
 
-$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot \text{FWC}}{4 \cdot h \cdot c \cdot (2^{\text{Bits}} - 1)}$$
+$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot \text{FWC}}{4 \cdot h \cdot c \cdot Y_{\text{pixel}}}$$
 
 
 ### 6. Final Synthesis to Equation (1)
