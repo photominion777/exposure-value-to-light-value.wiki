@@ -241,19 +241,16 @@ By substituting this separation back into the digital signal equation, we group 
 
 $$\kappa = \frac{K_{\text{gain}} \cdot \pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}}}{4 \cdot h \cdot c}$$
 
-This $\kappa$ is a true scalar constant. It contains no index $i$, no scene variables, and represents the absolute geometric and electronic photon-gathering capacity of the camera body.
+or alternatively:
 
-To link this theoretical framework to empirical sensor data (such as measurements from DxOMark or PhotonsToPhotos), we use the hardware conversion gain ($K_{\text{gain}}$) formula:
-
-$$K_{\text{gain}} = \frac{\text{FWC}}{Y_{\text{sat}}}$$
+$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot \text{FWC}}{4 \cdot h \cdot c \cdot Y_{\text{sat}}}$$
 
 Where:
+*   $K_{\text{gain}} = \text{FWC}/Y_{\text{sat}}$ is the hardware conversion gain.
 *   $\text{FWC}$ denotes the physical Full-Well Capacity of the sensor.
 *   $Y_{\text{sat}}=2^{\text{Bits}}-1$ denotes the absolute digital saturation limit and $\text{Bits}$ the native Bit-depth of the camera-specific ADC.
 
-By substituting this into the global kappa equation, we establish a direct, quantifiable anchor between absolute quantum limits and discrete digital clipping states:
-
-$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot \text{FWC}}{4 \cdot h \cdot c \cdot Y_{\text{sat}}}$$
+Thus, $\kappa$ is a true scalar constant. It contains no index $i$, no scene variables, and represents the absolute geometric and electronic photon-gathering capacity of the camera body.
 
 
 ### 6. Final Synthesis to Equation (1)
