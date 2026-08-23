@@ -35,7 +35,7 @@ To integrate this physical reality into an intuitive, linear scale that matches 
 
 We explicitly define the logarithmic RAW parameters using the standard APEX base-2 transformation:
 
-$$y_i = \log_2(Y_c)$$
+$$y_i = \log_2(Y_i)$$
 $$e_i = \log_2(\kappa \cdot L_{\text{eff},i})$$
 $$av = \log_2(N^2)$$
 $$tv = \log_2(t)$$
