@@ -239,7 +239,7 @@ $$EQE_{\text{eff}, i} = QE_{\text{max}} \cdot \gamma_i \quad \text{where} \quad 
 ### 5. Mathematical Isolation of the Universal System Constant $\kappa$
 By substituting this separation back into the digital signal equation, we group all universal, channel-independent hardware and physical constants together to define the absolute system constant $\kappa$:
 
-$$\kappa = \frac{K_{\text{gain}} \cdot \pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}}}{4 \cdot h \cdot c}$$
+$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}}$$
 
 or alternatively:
 
