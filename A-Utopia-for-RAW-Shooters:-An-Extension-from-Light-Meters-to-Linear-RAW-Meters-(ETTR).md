@@ -242,7 +242,7 @@ $$K_{\text{gain}} = \frac{Y_{\text{sat}}}{\text{FWC}}$$
 
 Where:
 *   $\text{FWC}$ denotes the physical Full-Well Capacity of the sensor.
-*   $Y_{\text{sat}}=2^{\text{Bits}}-1$ denotes absolute digital saturation limit and $\text{Bits}$ the native Bit-depth of the camera-specific ADC.
+*   $Y_{\text{sat}}=2^{\text{Bits}}-1$ denotes the absolute digital saturation limit and $\text{Bits}$ the native Bit-depth of the camera-specific ADC.
 
 By substituting this into the global kappa equation, we establish a direct, quantifiable anchor between absolute quantum limits and discrete digital clipping states:
 
