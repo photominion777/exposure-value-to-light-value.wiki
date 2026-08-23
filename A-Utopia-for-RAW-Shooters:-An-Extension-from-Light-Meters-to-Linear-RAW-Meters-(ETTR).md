@@ -202,7 +202,7 @@ To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the 
 
 $$
 \begin{aligned}
-Y_i &= \mu_i \cdot \frac{G(S)}{K_{\text{gain}}} \\
+Y_i &= \frac{\mu_i \cdot G(S)}{K_{\text{gain}}} \\
 &= \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \, d\lambda} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2} \\
 &= \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2}
 \end{aligned}
@@ -243,7 +243,7 @@ $$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_
 
 or alternatively:
 
-$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot \text{FWC}}{4 \cdot h \cdot c \cdot Y_{\text{sat}}}$$
+$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot Y_{\text{sat}}}{4 \cdot h \cdot c \cdot \text{FWC}}$$
 
 Where:
 *   $K_{\text{gain}} = \text{FWC}/Y_{\text{sat}}$ is the hardware conversion gain.
