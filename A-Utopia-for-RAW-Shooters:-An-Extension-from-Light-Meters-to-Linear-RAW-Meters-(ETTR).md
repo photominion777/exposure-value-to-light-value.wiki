@@ -289,6 +289,6 @@ $$Y_i = \frac{\kappa \cdot L_{\text{eff}, i} \cdot t \cdot G(S)}{N^2}$$
 1. Commercial use of the published documentation, software/dashboard, and other copyrightable materials requires prior written permission from the author.
 2. Commercial implementation of the method described in this work is not granted by this notice. Parties interested in commercial implementation should contact the author for licensing terms.
 
-#### IP Notice
+#### IP Notice:
 
 Copyright applies to the original written documentation, software, and other copyrightable materials of this project. This notice does not claim copyright over mathematical facts, equations, methods, algorithms, or ideas as such. Any applicable intellectual-property rights concerning the underlying method are a separate matter.
