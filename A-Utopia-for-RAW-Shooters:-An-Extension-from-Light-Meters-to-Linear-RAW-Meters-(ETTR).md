@@ -248,7 +248,7 @@ based on a fixed, normalized standard reference spectral distribution $s_\text{r
 
 Setting $P_{\text{ref, max}} = \max_{i} \( P_{\text{ref},i}\)$, we can express $P_i$ with the channel-specific and scene-specific scaling factor $\beta_i(s)$, depending on the spectral distribution function $s$ of the scene:
 
-$$P_i = \beta_i(s) \cdot P_{\text{ref, max}} \quad \text{where} \quad \beta_i = \frac{P_i}{P_{\text{ref, max}}}$$
+$$P_i = \beta_i \cdot P_{\text{ref, max}} \quad \text{where} \quad \beta_i = \frac{P_i}{P_{\text{ref, max}}}$$
 
 ### 5. Mathematical Isolation of the Universal System Constant $\kappa$
 By substituting this separation back into the digital signal equation, we group all universal, channel-independent hardware and physical constants together to define the absolute system constant $\kappa$:
@@ -270,7 +270,7 @@ Thus, $\kappa$ is a true scalar constant. It contains no index $i$, no scene var
 ### 6. Final Synthesis to Equation (1)
 By coupling the scaling factors $\gamma_i$ and $\beta_i$ with the environmental scene radiance $L_0$, we define the **effective scene radiance** $L_{\text{eff}, i}$ that effectively drives the sensor response for that channel:
 
-$$L_{\text{eff}, i} = \gamma_i \cdot \beta_i(s) \cdot L_0$$
+$$L_{\text{eff}, i} = \gamma_i \cdot \beta_i \cdot L_0$$
 
 Substituting $\kappa$ and $L_{\text{eff}, i}$ back into the digital signal equation yields formula (1):
 
