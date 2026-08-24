@@ -199,7 +199,7 @@ $$\int_{\Lambda} s(\lambda) \\, d\lambda =1$$
 
 and introducing the photon spectral weighting by
 
-$$P_i = \int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda$$
+$$P_i \equiv \int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda$$
 
 we can express the expected photon number by
 
@@ -216,8 +216,7 @@ To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the 
 
 $$
 \begin{aligned}
-Y_i &= \frac{\mu_i \cdot G(S)}{K_{\text{gain}}} \\
-&= \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i} \right) \cdot \frac{L_0 \cdot P_i \cdot t \cdot G(S)}{N^2}
+Y_i &= \frac{\mu_i \cdot G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i} \right) \cdot \frac{L_0 \cdot P_i \cdot t \cdot G(S)}{N^2}
 \end{aligned}
 $$
 
@@ -244,16 +243,16 @@ $$EQE_{\text{eff}, i} = \gamma_i \cdot  QE_{\text{max}}  \quad \text{where} \qua
 
 Similarly, setting $P_{\text{max}} = \max_{i} \( P_i\)$, we can express $P_i$ with the channel-specific scaling factor $\beta_i$:
 
-$$P_i = \beta_i \cdot P_{\text{max}}  \quad \text{where} \quad \beta_i = \frac{P_i}{$P_{\text{max}}}$$
+$$P_i = \beta_i \cdot P_{\text{max}}  \quad \text{where} \quad \beta_i = \frac{P_i}{P_{\text{max}}}$$
 
 ### 5. Mathematical Isolation of the Universal System Constant $\kappa$
 By substituting this separation back into the digital signal equation, we group all universal, channel-independent hardware and physical constants together to define the absolute system constant $\kappa$:
 
-$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot $P_{\text{max}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}}$$
+$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot P_{\text{max}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}}$$
 
 or alternatively:
 
-$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot $P_{\text{max}} \cdot Y_{\text{sat}}}{4 \cdot h \cdot c \cdot \text{FWC}}$$
+$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot P_{\text{max}} \cdot Y_{\text{sat}}}{4 \cdot h \cdot c \cdot \text{FWC}}$$
 
 Where:
 *   $K_{\text{gain}} = \text{FWC}/Y_{\text{sat}}$ is the hardware conversion gain.
