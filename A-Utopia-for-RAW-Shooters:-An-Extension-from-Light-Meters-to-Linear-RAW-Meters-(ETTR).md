@@ -246,7 +246,7 @@ $$P_{\text{ref},i} \equiv \int_{\Lambda} s_\text{ref} (\lambda) \cdot T_i(\lambd
 based on a fixed, normalized standard reference spectral distribution $s_\text{ref}\(\lambda\)$ (e.g. such as the normalized standard illuminant CIE D65).
 
 
-Setting $P_{\text{ref, max}} = \max_{i} \( P_{\text{ref},i}\)$, we can express $P_i$ with the channel-specific and scene-specific scaling factor $\beta_i(s)$ (depending on the spectral profile of the scene $s(\lambda)$:
+Setting $P_{\text{ref, max}} = \max_{i} \( P_{\text{ref},i}\)$, we can express $P_i$ with the channel-specific and scene-specific scaling factor $\beta_i(s)$, depending on the spectral distribution function $s$ of the scene:
 
 $$P_i = \beta_i(s) \cdot P_{\text{ref, max}} \quad \text{where} \quad \beta_i = \frac{P_i}{P_{\text{ref, max}}}$$
 
