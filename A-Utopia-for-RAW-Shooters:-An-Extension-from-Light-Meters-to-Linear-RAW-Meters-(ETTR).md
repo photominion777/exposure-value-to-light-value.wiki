@@ -229,7 +229,7 @@ Using the above decomposition $L(\lambda)= L_0 \cdot s(\lambda)$, we can substit
 
 $$EQE_{\text{eff}, i} =\frac{\mu_i}{\zeta_i} = \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda} = \frac{\int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda}$$
 
-This shows: $EQE_{\text{eff}, i}$ is invariant to changes in scene radiance levels $L_{\text{scene}}$ and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
+This shows: $EQE_{\text{eff}, i}$ is invariant to changes in scene radiance levels $L_0$ and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
 
 To isolate a truly universal, channel-independent constant $\kappa$, we introduce the absolute peak quantum efficiency $QE_\text{max}$ of the bare silicon substrate:
 
