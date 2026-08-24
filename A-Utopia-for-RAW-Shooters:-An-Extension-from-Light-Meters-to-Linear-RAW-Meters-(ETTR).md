@@ -231,7 +231,7 @@ $$EQE_{\text{eff}, i} =\frac{\mu_i}{\zeta_i} = \frac{\int_{\Lambda} L(\lambda) \
 
 This shows: $EQE_{\text{eff}, i}$ is invariant to changes in scene radiance levels $L_{\text{scene}}$ and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
 
-To isolate a truly universal, channel-independent constant $\kappa$, we introduce the absolute peak quantum efficiency of the bare silicon substrate $QE_{\text{silicon}}(\lambda)$:
+To isolate a truly universal, channel-independent constant $\kappa$, we introduce the absolute peak quantum efficiency $QE_\text{max}$ of the bare silicon substrate:
 
 $$QE_{\text{max}} = \max_{\lambda} \left( QE_{\text{silicon}}(\lambda) \right)$$
 
