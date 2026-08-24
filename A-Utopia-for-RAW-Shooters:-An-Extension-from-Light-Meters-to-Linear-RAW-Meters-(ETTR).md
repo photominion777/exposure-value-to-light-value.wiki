@@ -195,11 +195,11 @@ $$\zeta_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \
 
 Breaking down the spectral scene radiance $L(\lambda) = L_{\text{scene}} \cdot s(\lambda)$ into a scalar representing the absolute scene radiance $L_{\text{scene}}$ and the relative spectral distribution profile $s(\lambda)$ satisfying the normalizing condition
 
-$$\int_{\Lambda} s(\lambda) \\, d\lambda =1,$$
+$$\int_{\Lambda} s(\lambda) \\, d\lambda =1$$
 
 and introducing the photon spectral weighting by
 
-$$P_i = \int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda$,$
+$$P_i = \int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda$$
 
 we can express the expected photon number by
 
