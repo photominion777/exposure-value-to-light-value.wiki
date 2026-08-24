@@ -243,12 +243,12 @@ We define a reference photon spectral weighting by
 
 $$P_{\text{ref},i} \equiv \int_{\Lambda} s_\text{ref} (\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda$$
 
-based on a fixed, normalized standard reference spectral distribution $s_\text{ref}\(\lambda\)$ (e.g. such as CIE D65).
+based on a fixed, normalized standard reference spectral distribution $s_\text{ref}\(\lambda\)$ (e.g. such as the normalized standard illuminant CIE D65).
 
 
-Setting $P_{\text{ref, max}} = \max_{i} \( P_{\text{ref},i}\)$, we can express $P_i$ with the channel-specific and scene-specific scaling factor $\beta_i$:
+Setting $P_{\text{ref, max}} = \max_{i} \( P_{\text{ref},i}\)$, we can express $P_i$ with the channel-specific and scene-specific scaling factor $\beta_i(s)$ (depending on the spectral profile of the scene $s(\lambda)$:
 
-$$P_i = \beta_i \cdot P_{\text{ref, max}} \quad \text{where} \quad \beta_i = \frac{P_i}{P_{\text{ref, max}}}$$
+$$P_i = \beta_i(s) \cdot P_{\text{ref, max}} \quad \text{where} \quad \beta_i = \frac{P_i}{P_{\text{ref, max}}}$$
 
 ### 5. Mathematical Isolation of the Universal System Constant $\kappa$
 By substituting this separation back into the digital signal equation, we group all universal, channel-independent hardware and physical constants together to define the absolute system constant $\kappa$:
@@ -270,15 +270,11 @@ Thus, $\kappa$ is a true scalar constant. It contains no index $i$, no scene var
 ### 6. Final Synthesis to Equation (1)
 By coupling the scaling factors $\gamma_i$ and $\beta_i$ with the environmental scene radiance $L_\text{scene}$, we define the **effective scene radiance** $L_{\text{eff}, i}$ that effectively drives the sensor response for that channel:
 
-$$L_{\text{eff}, i} = \gamma_i \cdot \beta_i \cdot L_\text{scene}$$
+$$L_{\text{eff}, i} = \gamma_i \cdot \beta_i(s) \cdot L_\text{scene}$$
 
 Substituting $\kappa$ and $L_{\text{eff}, i}$ back into the digital signal equation yields formula (1):
 
 $$Y_i = \frac{\kappa \cdot L_{\text{eff}, i} \cdot t \cdot G(S)}{N^2}$$
-
-In real-world camera-metering applications, the baseline $\kappa$ is calibrated once against a standard reference illuminant (such as CIE D65), embedding the spectral behavior directly into the firmware layout. This allows the system to treat the framework as a pure, latency-free APEX addition loop during real-time image evaluation.
-
-**Note on Hardware Calibration**: *In practical physical implementations, the system baseline &kappa; is calibrated against an ideal diffuse white reflector under standard CIE D65 illuminance, purposefully treating specular highlights (e.g., direct sun reflections on chrome or glass) as controlled, out-of-bounds clipping events.*
 
 ---
 
