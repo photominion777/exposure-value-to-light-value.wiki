@@ -280,13 +280,15 @@ $$Y_i = \frac{\kappa \cdot L_{\text{eff}, i} \cdot t \cdot G(S)}{N^2}$$
 
 ### License & Citation
 
-This analytical framework and all mathematical derivations are proprietary and published under the terms of the **Proprietary Research License**. 
-
 #### Permitted Uses:
 1. Academic citation, non-commercial peer-review, and personal educational research are strictly permitted.
 2. Running, testing, and sharing the interactive Google Colab simulation dashboard for educational purposes is permitted.
-3. Any academic reuse of these equations and documentation must credit **photominion777** and link back to this repository.
+3. Academic reuse of the published documentation and other copyrightable materials must credit photominion777 and link back to this repository.
 
 #### Prohibited Uses:
-1. Any commercial exploitation, modification, or integration of these equations, mathematical logic, or UI dashboard workflows into digital cameras, firmware, raw-processing software, or hardware light meters is STRICTLY PROHIBITED.
-2. Commercial entities must acquire a written commercial license from the author prior to any implementation.
+1. Commercial use of the published documentation, software/dashboard, and other copyrightable materials requires prior written permission from the author.
+2. Commercial implementation of the method described in this work is not granted by this notice. Parties interested in commercial implementation should contact the author for licensing terms.
+
+#### IP Notice
+
+Copyright applies to the original written documentation, software, and other copyrightable materials of this project. This notice does not claim copyright over mathematical facts, equations, methods, algorithms, or ideas as such. Any applicable intellectual-property rights concerning the underlying method are a separate matter.
