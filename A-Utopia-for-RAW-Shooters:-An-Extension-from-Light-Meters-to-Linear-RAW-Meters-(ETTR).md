@@ -193,9 +193,23 @@ The expected number of photons hitting the sensor surface per second per channel
 
 $$\zeta_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda$$
 
+Breaking down the spectral scene radiance $L(\lambda) = L_{\text{scene}} \cdot s(\lambda)$ into a scalar representing the absolute scene radiance $L_{\text{scene}}$ and the relative spectral distribution profile $s(\lambda)$ satisfying the normalizing condition
+
+$$\int_{\Lambda} s(\lambda) \\, d\lambda =1,$$
+
+and introducing the photon spectral weighting by
+
+$$P_i = \int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda$,$
+
+we can express the expected photon number by
+
+$$\zeta_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \cdot L_0 \cdot P_i$$
+
+
 To convert the energy flux into the discrete, countable mean number of generated photoelectrons ($\mu_i$), we divide the continuous spectral energy by the energy of an individual photon at wavelength $\lambda$ using the Planck-Einstein relation $E_{\text{photon}}(\lambda) = \frac{h \cdot c}{\lambda}$. Multiplying this by the exposure time $t$ and the internal quantum efficiency of the bare silicon sensor $QE_{\text{silicon}}(\lambda)$ yields the expected charge before amplification:
 
 $$\mu_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda$$
+
 
 ### 3. The Digital Signal Equation
 To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the camera applies the ISO amplification factor $G(S)$ and divides the generated electronic charge by the digital conversion factor $K_{\text{gain}}$ (expressed in electrons per DN):
@@ -203,30 +217,22 @@ To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the 
 $$
 \begin{aligned}
 Y_i &= \frac{\mu_i \cdot G(S)}{K_{\text{gain}}} \\
-&= \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \, d\lambda} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2} \\
-&= \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i} \right) \cdot \frac{L_i \cdot t \cdot G(S)}{N^2}
+&= \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i} \right) \cdot \frac{L_0 \cdot P_i \cdot t \cdot G(S)}{N^2}
 \end{aligned}
 $$
-
-
-Here, $L_i$ is the true environmental scene radiance as the raw incoming light integrated over the channel filter's passband before entering the camera optics:
-
-$$L_i = \int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \\, d\lambda$$
 
 ### 4. The Effective External Quantum Efficiency ($EQE_{\text{eff}, i}$) and Spectral Scaling ($\gamma_i$)
 Conceptually, the Effective External Quantum Efficiency represents the net conversion efficiency of the specific sensor channel, defined as:
 
 $$EQE_{\text{eff}, i} = \frac{\mu_i}{\zeta_i}=\frac{\text{Number of collected electrons per second per channel}}{\text{Number of photons hitting the sensor surface per second per channel}}$$
 
-Breaking down the spectral scene radiance $L(\lambda)$ into a scalar representing the absolute intensity $I_{\text{scene}}$ and a normalized function representing the relative spectral distribution profile $s(\lambda)$,
+Using the above decomposition $L(\lambda) L_{\text{scene}} \cdot s(\lambda)$$
 
-$$L(\lambda) = I_{\text{scene}} \cdot s(\lambda)$$
+we can substitute this into $EQE_{\text{eff}, i}$, allowing us to pull the constant multiplier $L_{\text{scene}}$ out of both the numerator and denominator integrals, thus cancelling it out perfectly:
 
-we can substitute this into $EQE_{\text{eff}, i}$, allowing us to pull the constant multiplier $I_{\text{scene}}$ out of both the numerator and denominator integrals, thus cancelling it out perfectly:
+$$EQE_{\text{eff}, i} =\frac{\mu_i}{\zeta_i} = \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda} = \frac{\int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda}$$
 
-$$EQE_{\text{eff}, i} =\frac{\mu_i}{\zeta_i} = \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \\, d\lambda} = \frac{\int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \\, d\lambda}$$
-
-This shows: $EQE_{\text{eff}, i}$ is invariant to changes in scene lighting levels $I_{\text{scene}}$ and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
+This shows: $EQE_{\text{eff}, i}$ is invariant to changes in scene radiance levels $L_{\text{scene}}$ and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
 
 To isolate a truly universal, channel-independent constant $\kappa$, we introduce the absolute peak quantum efficiency of the bare silicon substrate $QE_{\text{max}}$:
 
@@ -234,16 +240,20 @@ $$QE_{\text{max}} = \max_{\lambda} \left( QE_{\text{silicon}}(\lambda) \right)$$
 
 This allows us to express each channel's integrated effective efficiency as a product of this global hardware baseline and a dimensionless, channel-specific scaling factor $\gamma_i$:
 
-$$EQE_{\text{eff}, i} = QE_{\text{max}} \cdot \gamma_i \quad \text{where} \quad \gamma_i = \frac{EQE_{\text{eff}, i}}{QE_{\text{max}}}$$
+$$EQE_{\text{eff}, i} = \gamma_i \cdot  QE_{\text{max}}  \quad \text{where} \quad \gamma_i = \frac{EQE_{\text{eff}, i}}{QE_{\text{max}}}$$
+
+Similarly, setting $P_{\text{max}} = \max_{i} \( P_i\)$, we can express $P_i$ with the channel-specific scaling factor $\beta_i$:
+
+$$P_i = \beta_i \cdot P_{\text{max}}  \quad \text{where} \quad \beta_i = \frac{P_i}{$P_{\text{max}}}$$
 
 ### 5. Mathematical Isolation of the Universal System Constant $\kappa$
 By substituting this separation back into the digital signal equation, we group all universal, channel-independent hardware and physical constants together to define the absolute system constant $\kappa$:
 
-$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}}$$
+$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot $P_{\text{max}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}}$$
 
 or alternatively:
 
-$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot Y_{\text{sat}}}{4 \cdot h \cdot c \cdot \text{FWC}}$$
+$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot $P_{\text{max}} \cdot Y_{\text{sat}}}{4 \cdot h \cdot c \cdot \text{FWC}}$$
 
 Where:
 *   $K_{\text{gain}} = \text{FWC}/Y_{\text{sat}}$ is the hardware conversion gain.
@@ -254,9 +264,9 @@ Thus, $\kappa$ is a true scalar constant. It contains no index $i$, no scene var
 
 
 ### 6. Final Synthesis to Equation (1)
-By coupling the spectral scaling factor $\gamma_i$ with the environmental scene radiance $L_i$, we define the **effective scene radiance** $L_{\text{eff}, i}$ that effectively drives the sensor response for that channel:
+By coupling the scaling factors $\gamma_i$ and $\beta_i$ with the environmental scene radiance $L_\text{scene}$, we define the **effective scene radiance** $L_{\text{eff}, i}$ that effectively drives the sensor response for that channel:
 
-$$L_{\text{eff}, i} = \gamma_i \cdot L_i$$
+$$L_{\text{eff}, i} = \gamma_i \cdot \beta_i \cdot L_\text{scene}$$
 
 Substituting $\kappa$ and $L_{\text{eff}, i}$ back into the digital signal equation yields formula (1):
 
