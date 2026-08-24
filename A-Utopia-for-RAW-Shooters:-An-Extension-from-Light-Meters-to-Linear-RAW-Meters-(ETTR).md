@@ -203,7 +203,7 @@ $$P_i \equiv \int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\la
 
 we can express the expected photon number by
 
-$$\zeta_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \cdot L_0 \cdot P_i$$
+$$\zeta_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \cdot L_\text{scene} \cdot P_i$$
 
 
 To convert the energy flux into the discrete, countable mean number of generated photoelectrons ($\mu_i$), we divide the continuous spectral energy by the energy of an individual photon at wavelength $\lambda$ using the Planck-Einstein relation $E_{\text{photon}}(\lambda) = \frac{h \cdot c}{\lambda}$. Multiplying this by the exposure time $t$ and the internal quantum efficiency of the bare silicon sensor $QE_{\text{silicon}}(\lambda)$ yields the expected charge before amplification:
@@ -216,7 +216,7 @@ To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the 
 
 $$
 \begin{aligned}
-Y_i &= \frac{\mu_i \cdot G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i} \right) \cdot \frac{L_0 \cdot P_i \cdot t \cdot G(S)}{N^2}
+Y_i &= \frac{\mu_i \cdot G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i} \right) \cdot \frac{L_\text{scene} \cdot P_i \cdot t \cdot G(S)}{N^2}
 \end{aligned}
 $$
 
