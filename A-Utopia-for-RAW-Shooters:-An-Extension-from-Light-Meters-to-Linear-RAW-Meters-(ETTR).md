@@ -243,7 +243,7 @@ We define a reference photon spectral weighting by
 
 $$P_{\text{ref},i} \equiv \int_{\Lambda} s_\text{ref} (\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda$$
 
-based on a fixed, normalized standard reference spectral distribution $s_\text{\lambda}$ (e.g. such as CIE D65).
+based on a fixed, normalized standard reference spectral distribution $s_\text{ref}\(\lambda\)$ (e.g. such as CIE D65).
 
 
 Setting $P_{\text{ref, max}} = \max_{i} \( P_{\text{ref},i}\)$, we can express $P_i$ with the channel-specific and scene-specific scaling factor $\beta_i$:
