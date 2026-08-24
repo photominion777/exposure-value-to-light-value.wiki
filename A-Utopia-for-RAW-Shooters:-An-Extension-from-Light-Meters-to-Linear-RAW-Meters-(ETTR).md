@@ -189,7 +189,7 @@ $$\Phi_i = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot 
 where $\Lambda$ is the active wavelength range (typically $380\text{ nm}$ to $780\text{ nm}$). 
 
 ### 2. Transition to Quantum Physics (Photon Flow to Photoelectrons)
-The expected number of photons hitting the sensor surface per second per channel is given by
+The expected number of photons hitting the sensor surface per channel is given by
 
 $$\zeta_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda$$
 
@@ -223,7 +223,7 @@ $$
 ### 4. The Effective External Quantum Efficiency ($EQE_{\text{eff}, i}$) and the Scaling factors ($\gamma_i$) and ($\beta_i$)
 Conceptually, the Effective External Quantum Efficiency represents the net conversion efficiency of the specific sensor channel, defined as:
 
-$$EQE_{\text{eff}, i} = \frac{\mu_i}{\zeta_i}=\frac{\text{Number of collected electrons per second per channel}}{\text{Number of photons hitting the sensor surface per second per channel}}$$
+$$EQE_{\text{eff}, i} = \frac{\mu_i}{\zeta_i}=\frac{\text{Number of collected electrons per channel}}{\text{Number of photons hitting the sensor surface per channel}}$$
 
 Using the above decomposition $L(\lambda)= L_\text{scene} \cdot s(\lambda)$, we can substitute this into $EQE_{\text{eff}, i}$, allowing us to pull the constant multiplier $L_{\text{scene}}$ out of both the numerator and denominator integrals, thus cancelling it out perfectly:
 
