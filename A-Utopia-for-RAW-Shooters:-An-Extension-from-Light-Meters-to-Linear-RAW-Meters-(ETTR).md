@@ -231,7 +231,7 @@ $$EQE_{\text{eff}, i} =\frac{\mu_i}{\zeta_i} = \frac{\int_{\Lambda} L(\lambda) \
 
 This shows: $EQE_{\text{eff}, i}$ is invariant to changes in scene radiance levels $L_{\text{scene}}$ and is solely defined by the spectral distribution curve shape (e.g., CIE D65).
 
-To isolate a truly universal, channel-independent constant $\kappa$, we introduce the absolute peak quantum efficiency of the bare silicon substrate $QE_{\text{max}}$:
+To isolate a truly universal, channel-independent constant $\kappa$, we introduce the absolute peak quantum efficiency of the bare silicon substrate $QE_{\text{silicon}}(\lambda)$:
 
 $$QE_{\text{max}} = \max_{\lambda} \left( QE_{\text{silicon}}(\lambda) \right)$$
 
@@ -239,9 +239,16 @@ This allows us to express each channel's integrated effective efficiency as a pr
 
 $$EQE_{\text{eff}, i} = \gamma_i \cdot  QE_{\text{max}}  \quad \text{where} \quad \gamma_i = \frac{EQE_{\text{eff}, i}}{QE_{\text{max}}}$$
 
-Similarly, setting $P_{\text{max}} = \max_{i} \( P_i\)$, we can express $P_i$ with the channel-specific scaling factor $\beta_i$:
+We define a reference photon spectral weighting by
 
-$$P_i = \beta_i \cdot P_{\text{max}}  \quad \text{where} \quad \beta_i = \frac{P_i}{P_{\text{max}}}$$
+$$P_{\text{ref},i} \equiv \int_{\Lambda} s_\text{ref} (\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda$$
+
+based on a fixed, normalized standard reference spectral distribution $s_\text{\lambda}$ (e.g. such as CIE D65).
+
+
+Setting $P_{\text{ref, max}} = \max_{i} \( P_{\text{ref},i}\)$, we can express $P_i$ with the channel-specific and scene-specific scaling factor $\beta_i$:
+
+$$P_i = \beta_i \cdot P_{\text{ref, max}} \quad \text{where} \quad \beta_i = \frac{P_i}{P_{\text{ref, max}}}$$
 
 ### 5. Mathematical Isolation of the Universal System Constant $\kappa$
 By substituting this separation back into the digital signal equation, we group all universal, channel-independent hardware and physical constants together to define the absolute system constant $\kappa$:
