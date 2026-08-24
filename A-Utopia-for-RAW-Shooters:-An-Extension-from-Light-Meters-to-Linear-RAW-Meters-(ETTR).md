@@ -193,7 +193,7 @@ The expected number of photons hitting the sensor surface per channel is given b
 
 $$\zeta_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda$$
 
-Breaking down the spectral scene radiance $L(\lambda) = L_{\text{scene}} \cdot s(\lambda)$ into a scalar representing the absolute scene radiance $L_{\text{scene}}$ and the relative spectral distribution profile $s(\lambda)$ satisfying the normalizing condition
+Breaking down the spectral scene radiance $L(\lambda) = L_0 \cdot s(\lambda)$ into a scalar representing the absolute scene radiance $L_0$ and the relative spectral distribution profile $s(\lambda)$ satisfying the normalizing condition
 
 $$\int_{\Lambda} s(\lambda) \\, d\lambda =1$$
 
@@ -203,7 +203,7 @@ $$P_i \equiv \int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\la
 
 we can express the expected photon number by
 
-$$\zeta_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \cdot L_\text{scene} \cdot P_i$$
+$$\zeta_i = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot t}{4 \cdot h \cdot c \cdot N^2} \right) \cdot L_0 \cdot P_i$$
 
 
 To convert the energy flux into the discrete, countable mean number of generated photoelectrons ($\mu_i$), we divide the continuous spectral energy by the energy of an individual photon at wavelength $\lambda$ using the Planck-Einstein relation $E_{\text{photon}}(\lambda) = \frac{h \cdot c}{\lambda}$. Multiplying this by the exposure time $t$ and the internal quantum efficiency of the bare silicon sensor $QE_{\text{silicon}}(\lambda)$ yields the expected charge before amplification:
@@ -216,7 +216,7 @@ To generate the final linear digital RAW signal $Y_i$ (in Digital Numbers), the 
 
 $$
 \begin{aligned}
-Y_i &= \frac{\mu_i \cdot G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i} \right) \cdot \frac{L_\text{scene} \cdot P_i \cdot t \cdot G(S)}{N^2}
+Y_i &= \frac{\mu_i \cdot G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}} \cdot \frac{\mu_i}{\zeta_i} \right) \cdot \frac{L_0 \cdot P_i \cdot t \cdot G(S)}{N^2}
 \end{aligned}
 $$
 
@@ -225,7 +225,7 @@ Conceptually, the Effective External Quantum Efficiency represents the net conve
 
 $$EQE_{\text{eff}, i} = \frac{\mu_i}{\zeta_i}=\frac{\text{Number of collected electrons per channel}}{\text{Number of photons hitting the sensor surface per channel}}$$
 
-Using the above decomposition $L(\lambda)= L_\text{scene} \cdot s(\lambda)$, we can substitute this into $EQE_{\text{eff}, i}$, allowing us to pull the constant multiplier $L_{\text{scene}}$ out of both the numerator and denominator integrals, thus cancelling it out perfectly:
+Using the above decomposition $L(\lambda)= L_0} \cdot s(\lambda)$, we can substitute this into $EQE_{\text{eff}, i}$, allowing us to pull the constant multiplier $L_{\text{scene}}$ out of both the numerator and denominator integrals, thus cancelling it out perfectly:
 
 $$EQE_{\text{eff}, i} =\frac{\mu_i}{\zeta_i} = \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda} = \frac{\int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda}$$
 
@@ -268,9 +268,9 @@ Thus, $\kappa$ is a true scalar constant. It contains no index $i$, no scene var
 
 
 ### 6. Final Synthesis to Equation (1)
-By coupling the scaling factors $\gamma_i$ and $\beta_i$ with the environmental scene radiance $L_\text{scene}$, we define the **effective scene radiance** $L_{\text{eff}, i}$ that effectively drives the sensor response for that channel:
+By coupling the scaling factors $\gamma_i$ and $\beta_i$ with the environmental scene radiance $L_0$, we define the **effective scene radiance** $L_{\text{eff}, i}$ that effectively drives the sensor response for that channel:
 
-$$L_{\text{eff}, i} = \gamma_i \cdot \beta_i(s) \cdot L_\text{scene}$$
+$$L_{\text{eff}, i} = \gamma_i \cdot \beta_i(s) \cdot L_0$$
 
 Substituting $\kappa$ and $L_{\text{eff}, i}$ back into the digital signal equation yields formula (1):
 
