@@ -220,7 +220,7 @@ Y_i &= \frac{\mu_i \cdot G(S)}{K_{\text{gain}}} = \left( \frac{\pi \cdot A_{\tex
 \end{aligned}
 $$
 
-### 4. The Effective External Quantum Efficiency ($EQE_{\text{eff}, i}$) and Spectral Scaling ($\gamma_i$)
+### 4. The Effective External Quantum Efficiency ($EQE_{\text{eff}, i}$) and the Scaling factors ($\gamma_i$) and ($\beta_i$)
 Conceptually, the Effective External Quantum Efficiency represents the net conversion efficiency of the specific sensor channel, defined as:
 
 $$EQE_{\text{eff}, i} = \frac{\mu_i}{\zeta_i}=\frac{\text{Number of collected electrons per second per channel}}{\text{Number of photons hitting the sensor surface per second per channel}}$$
