@@ -225,9 +225,7 @@ Conceptually, the Effective External Quantum Efficiency represents the net conve
 
 $$EQE_{\text{eff}, i} = \frac{\mu_i}{\zeta_i}=\frac{\text{Number of collected electrons per second per channel}}{\text{Number of photons hitting the sensor surface per second per channel}}$$
 
-Using the above decomposition $L(\lambda)= L_\text{scene} \cdot s(\lambda)$
-
-we can substitute this into $EQE_{\text{eff}, i}$, allowing us to pull the constant multiplier $L_{\text{scene}}$ out of both the numerator and denominator integrals, thus cancelling it out perfectly:
+Using the above decomposition $L(\lambda)= L_\text{scene} \cdot s(\lambda)$, we can substitute this into $EQE_{\text{eff}, i}$, allowing us to pull the constant multiplier $L_{\text{scene}}$ out of both the numerator and denominator integrals, thus cancelling it out perfectly:
 
 $$EQE_{\text{eff}, i} =\frac{\mu_i}{\zeta_i} = \frac{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} L(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda} = \frac{\int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot QE_{\text{silicon}}(\lambda) \cdot \lambda \\, d\lambda}{\int_{\Lambda} s(\lambda) \cdot T_i(\lambda) \cdot \lambda \\, d\lambda}$$
 
