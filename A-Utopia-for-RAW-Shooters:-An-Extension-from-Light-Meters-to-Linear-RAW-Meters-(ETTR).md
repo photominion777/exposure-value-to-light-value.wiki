@@ -253,11 +253,11 @@ $$P_i = \beta_i(s) \cdot P_{\text{ref, max}} \quad \text{where} \quad \beta_i = 
 ### 5. Mathematical Isolation of the Universal System Constant $\kappa$
 By substituting this separation back into the digital signal equation, we group all universal, channel-independent hardware and physical constants together to define the absolute system constant $\kappa$:
 
-$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot P_{\text{max}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}}$$
+$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot P_{\text{ref,max}}}{4 \cdot h \cdot c \cdot K_{\text{gain}}}$$
 
 or alternatively:
 
-$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot P_{\text{max}} \cdot Y_{\text{sat}}}{4 \cdot h \cdot c \cdot \text{FWC}}$$
+$$\kappa = \frac{\pi \cdot A_{\text{pixel}} \cdot \tau_{\text{optics}} \cdot QE_{\text{max}} \cdot P_{\text{ref,max}} \cdot Y_{\text{sat}}}{4 \cdot h \cdot c \cdot \text{FWC}}$$
 
 Where:
 *   $K_{\text{gain}} = \text{FWC}/Y_{\text{sat}}$ is the hardware conversion gain.
