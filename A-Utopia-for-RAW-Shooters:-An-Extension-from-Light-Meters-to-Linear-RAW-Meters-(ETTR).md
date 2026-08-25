@@ -128,6 +128,7 @@ This data stream simplifies the exposure workflow into four steps:
 3. **Tuning:** Adjust camera parameters (Aperture, Shutter, ISO) until the viewfinder reads `+0.00 Stops`.
 4. **Capture:** Record the image.
 
+```text
                +---------------------------------------+
 
                |          THE RSI SHOOTING LOOP        |
@@ -156,6 +157,7 @@ This data stream simplifies the exposure workflow into four steps:
 
                      |        Image Capture      |  <- Record the perfect RAW file.
                      +---------------------------+
+```
 
 **Note on Simulator Visualization:** The histogram in the colab simulation serves a strictly educational and didactic purpose. For an actual in-camera hardware deployment, this graphical rendering is omitted, as the two numerical viewfinder metrics (RSI Deviation and Live Clipping) fully cover real-time monitoring demands with a fraction of the computational load.
 
