@@ -191,6 +191,8 @@ The scene variance is tied to the peak, where $\sigma = 0.22 \cdot Y_{\text{peak
 *   **Low-End Tail (0.3 $Y_{\text{peak}}$):** Represents shadows/noise, widened to $1.6\sigma$ with 0.5 amplitude.
 *   **Specular Peak (0.95 $Y_{\text{peak}}$):** Represents the brightest elements. The profile is adjusted to $0.4\sigma$ for a natural look, with 0.35 amplitude.
 
+This GMM simulates extreme real-world exposure dynamics where pixel density concentrates heavily near the clipping threshold, such as high-contrast backlit scenes or low-contrast high-key environments like fog and snow, as the right-hand saturation behavior is the sole determining factor for the clipping metrics.
+
 ---
 
 ## Appendix B: Derivation of Equation (1) and the Hardware Constant $\kappa$
