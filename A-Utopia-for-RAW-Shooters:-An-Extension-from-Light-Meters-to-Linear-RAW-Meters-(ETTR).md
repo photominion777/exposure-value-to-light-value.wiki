@@ -108,7 +108,7 @@ To bridge this gap, the proposed **Raw Signal Index (RSI)** framework shifts the
 ```text
 ======================== [ Viewfinder UI Display ] ========================
 
- User Artistic Override (EC_user) : +1.00 Stops
+ Artistic Override (EC_user)       : +1.00 Stops
  RSI Deviation (delta_y_display)   : +0.00 Stops [ETTR Target]
 
    -5      -4      -3      -2      -1       0      +1      +2      +3      +4      +5
