@@ -97,18 +97,21 @@ $$\Delta y_{\text{Display}} = \Delta y_{\text{ETTR}} - EC_{\text{user}} \quad (6
 
 For instance, if the user dials in $\(EC_{\text{user}} = +1.5\)$, the meter will display `-1.5` when the sensor hits perfect ETTR $\(\Delta y_{\text{ETTR}} = 0\)$. To zero out the meter scale $\(\Delta y_{\text{Display}} = 0\)$, the camera or photographer must increase exposure parameters by 1.5 stops—knowingly and predictably blowing out the least important highlights by exactly 1.5 stops to maximize shadow details.
 
+## Workflow Integration and Histogram Redundancy
 
-## Integrating a Resource-Efficient "Snapshot" Metering Engine
+Traditional in-camera light meters ignore sensor clipping limits, forcing photographers to monitor JPEG-based live-view histograms.
 
-A common architectural objection from hardware engineers regarding continuous RAW evaluation during live view is the computational overhead of parsing multi-megapixel raw channels in every single sensor read cycle. This framework bypasses the processing bottleneck entirely by decoupling the real-time execution loop into a two-stage asynchronous pipeline:
+To bridge this gap, the proposed **Raw Signal Index (RSI)** framework shifts the metering metric to the RAW level, inherently factoring in sensor-gain (ISO) and hardware saturation ceilings. The framework tracks the active sensor state via two metrics within the viewfinder:
+1. **The RSI Deviation Value ($\Delta y_{\text{Display}}$):** A real-time index tracking the distance to the shifted zero point (`+0.00 Stops`).
+2. **The Live Clipping Quantifier (Mpx / %):** A readout showing the exact sensor area currently clipping (e.g., `0.15 Mpx / 0.63%`).
 
-$$\Delta y_{\text{Display}} = (e_{\text{peak}} - av + tv + sv_{\text{raw}}) - y_{\text{sat}} - EC_{\text{user}}$$
+This data stream simplifies the exposure workflow into four steps:
+* **Evaluation:** Set $EC_{\text{user}} = 0$ for an unbiased baseline, then check the clipping numbers to see if the data loss is relevant.
+* **Artistic Bias:** Dial in creative intent via the Artistic Bias (EC), which shifts the zero point.
+* **Tuning:** Adjust camera parameters (Aperture, Shutter, ISO) until the viewfinder reads `+0.00 Stops`.
+* **Capture:** Record the image.
 
-By isolating the scene-dependent light distribution through an initial, discrete RAW scanning pulse, the maximum scene radiance parameter ($e_{\text{peak}}$) is locked into memory as a static scalar constant. 
-
-From that moment onward, as the user dynamically manipulates the physical aperture ($av$), shutter speed ($tv$), or analog sensor amplification ($sv_{\text{raw}}$), the camera engine **does not need to recalculate** or redraw the full image data distribution array. Instead, the viewfinder metering indicator ($\Delta y_{\text{Display}}$) evaluates the changes through pure scalar APEX arithmetic. 
-
-This hybrid loop delivers instantaneous real-time updates at the native EVF frame rate with zero latency, entirely avoiding thermal compounding, processing congestion, or unnecessary battery drainage.
+**Note on Simulator Visualization:** The histogram in the colab simulation serves a strictly educational and didactic purpose. For an actual in-camera hardware deployment, this graphical rendering is omitted, as the two numerical viewfinder metrics (RSI Deviation and Live Clipping Quantifier) fully cover real-time monitoring demands with a fraction of the computational load.
 
 ## Interacting with the Framework (Live Simulation)
 
