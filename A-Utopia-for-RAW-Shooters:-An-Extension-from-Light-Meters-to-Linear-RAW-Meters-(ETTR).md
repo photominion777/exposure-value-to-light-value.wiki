@@ -108,18 +108,19 @@ To bridge this gap, the proposed **Raw Signal Index (RSI)** framework shifts the
 ```text
 ======================== [ Viewfinder UI Display ] ========================
 
- Artistic Override (EC_user)       : +1.00 Stops
- RSI Deviation (delta_y_display)   : +0.00 Stops [ETTR Target]
+ User Artistic Override (EC_user) : +1.00 Stops
+ RSI Deviation (delta_y_display)   : +0.00 Stops 
 
    -5      -4      -3      -2      -1       0      +1      +2      +3      +4      +5
 ---|-------|-------|-------|-------|────────▲────────|-------|-------|-------|-------|---
+                                            │
+                                  [ Shifted Zero Point ]
 
  [ ERGONOMIC LIVE PIXEL CLIPPING METRICS ]
   └─► Absolute: 16.27 Mpx / 24 Mpx  │  Percentage: 67.79 % of Sensor Area
 
  🚨 CRITICAL HARDWARE CLIPPING: Exceeds sensor capacity by 1.00 f-stops.
 ===========================================================================
-
 ```
 
 This data stream simplifies the exposure workflow into four steps:
