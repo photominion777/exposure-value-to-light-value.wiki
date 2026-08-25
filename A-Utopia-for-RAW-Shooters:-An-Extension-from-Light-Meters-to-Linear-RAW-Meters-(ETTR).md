@@ -185,7 +185,7 @@ The pixel distribution ($y_{\text{hist}}$) is dynamically plotted against the ca
 
 $$y_{\text{hist}}(x) = 0.6 \cdot e^{-\frac{(x - 0.8 \cdot Y_{\text{peak}})^2}{2\sigma^2}} + 0.5 \cdot e^{-\frac{(x - 0.3 \cdot Y_{\text{peak}})^2}{2(1.6\sigma)^2}} + 0.35 \cdot e^{-\frac{(x - 0.95 \cdot Y_{\text{peak}})^2}{2(0.4\sigma)^2}}$$
 
-The scene variance is tied to the peak, where $\sigma = 0.22 \cdot Y_{\text{peak}}$ [1].
+The scene variance is tied to the peak, where $\sigma = 0.22 \cdot Y_{\text{peak}}$.
 
 *   **Main Peak (0.8 $Y_{\text{peak}}$):** Represents critical mid-tones (e.g., skin/foliage) with 0.6 amplitude [1].
 *   **Low-End Tail (0.3 $Y_{\text{peak}}$):** Represents shadows/noise, widened to $1.6\sigma$ with 0.5 amplitude [1].
