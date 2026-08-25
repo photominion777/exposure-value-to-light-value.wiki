@@ -103,7 +103,7 @@ Traditional in-camera light meters ignore sensor clipping limits, forcing photog
 
 To bridge this gap, the proposed **Raw Signal Index (RSI)** framework shifts the metering metric to the RAW level, inherently factoring in sensor-gain (ISO) and hardware saturation ceilings. The framework tracks the active sensor state via two metrics within the viewfinder:
 1. **RSI Deviation ($\Delta y_{\text{Display}}$):** A real-time index tracking the distance to the shifted zero point (`+0.00 Stops`).
-2. **Live Clipping Quantifier (Mpx / %):** A readout showing the exact sensor area currently clipping (e.g., `0.15 Mpx / 0.63%`).
+2. **Live Clipping (Mpx / %):** A readout showing the exact sensor area currently clipping (e.g., `0.15 Mpx / 0.63%`).
 
 This data stream simplifies the exposure workflow into four steps:
 * **Evaluation:** Set $EC_{\text{user}} = 0$ for an unbiased baseline, then check the clipping numbers to see if the data loss is relevant.
@@ -111,7 +111,7 @@ This data stream simplifies the exposure workflow into four steps:
 * **Tuning:** Adjust camera parameters (Aperture, Shutter, ISO) until the viewfinder reads `+0.00 Stops`.
 * **Capture:** Record the image.
 
-**Note on Simulator Visualization:** The histogram in the colab simulation serves a strictly educational and didactic purpose. For an actual in-camera hardware deployment, this graphical rendering is omitted, as the two numerical viewfinder metrics (RSI Deviation and Live Clipping Quantifier) fully cover real-time monitoring demands with a fraction of the computational load.
+**Note on Simulator Visualization:** The histogram in the colab simulation serves a strictly educational and didactic purpose. For an actual in-camera hardware deployment, this graphical rendering is omitted, as the two numerical viewfinder metrics (RSI Deviation and Live Clipping) fully cover real-time monitoring demands with a fraction of the computational load.
 
 ## Interacting with the Framework (Live Simulation)
 
