@@ -158,15 +158,15 @@ A native RAW-metering camera ecosystem requires two completely decoupled visual 
 ### Mathematical Scene Generation
 Because the software simulator runs without real sensor hardware, the live histogram does not capture an actual photo. Instead, it generates a synthetic image signal based on a multi-peak **Gaussian Mixture Model (GMM)**. 
 
-The distribution frequency of the pixels across the linear range ($y_{\text{hist}}$) is dynamically plotted against the calculated peak linear signal voltage $\(Y_{\text{peak}} = \max_{c}(Y_c)\)$:
+The pixel distribution ($y_{\text{hist}}$) is dynamically plotted against the calculated peak signal voltage ($Y_{\text{peak}}$):
 
-$$ y_{\text{hist}}(x) = 0.7 \cdot e^{-\frac{(x - 0.8 \cdot Y_{\text{peak}})^2}{2\sigma^2}} + 0.4 \cdot e^{-\frac{(x - 0.3 \cdot Y_{\text{peak}})^2}{2(1.5\sigma)^2}} + 0.3 \cdot e^{-\frac{(x - Y_{\text{peak}})^2}{2(0.1\sigma)^2}} $$
+$$y_{\text{hist}}(x) = 0.6 \cdot e^{-\frac{(x - 0.8 \cdot Y_{\text{peak}})^2}{2\sigma^2}} + 0.5 \cdot e^{-\frac{(x - 0.3 \cdot Y_{\text{peak}})^2}{2(1.6\sigma)^2}} + 0.35 \cdot e^{-\frac{(x - 0.95 \cdot Y_{\text{peak}})^2}{2(0.4\sigma)^2}}$$
 
-Where the scene variance is anchored directly to the highlight ceiling: $\sigma = 0.25 \cdot Y_{\text{peak}}$. 
+The scene variance is tied to the peak, where $\sigma = 0.22 \cdot Y_{\text{peak}}$ [1].
 
-* **The Main Peak (at 80% of $Y_{\text{peak}}$):** Simulates the critical mid-tones of the composition (e.g., skin tones, foliage).
-* **The Low-End Tail (at 30% of $Y_{\text{peak}}$):** Simulates deep environmental shadow structures and background noise floors.
-* **The Specular Peak (at 100% of $Y_{\text{peak}}$):** Simulates the absolute brightest element in the scene (the "Scene Peak Highlight").
+*   **Main Peak (0.8 $Y_{\text{peak}}$):** Represents critical mid-tones (e.g., skin/foliage) with 0.6 amplitude [1].
+*   **Low-End Tail (0.3 $Y_{\text{peak}}$):** Represents shadows/noise, widened to $1.6\sigma$ with 0.5 amplitude [1].
+*   **Specular Peak (0.95 $Y_{\text{peak}}$):** Represents the brightest elements. The profile is adjusted to $0.4\sigma$ for a natural look, with 0.35 amplitude.
 
 ### The Decoupling of Sensor Physics and Operational UI
 A critical concept illustrated by this dual-channel dashboard is the behavioral divergence between the histogram and the viewfinder needle when manipulating the **Artistic Bias ($EC_{\text{user}}$)**:
