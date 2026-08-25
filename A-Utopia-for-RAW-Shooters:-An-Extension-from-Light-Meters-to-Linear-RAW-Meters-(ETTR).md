@@ -264,7 +264,7 @@ Where:
 *   $\text{FWC}$ denotes the physical Full-Well Capacity of the sensor.
 *   $Y_{\text{sat}}=2^{\text{Bits}}-1$ denotes the absolute digital saturation limit and $\text{Bits}$ the native Bit-depth of the camera-specific ADC.
 
-Thus, $\kappa$ is a true scalar constant. It contains no index $i$, no scene variables, and represents the absolute geometric and electronic photon-gathering capacity of the camera body.
+Thus, $\κappa$ is a true scalar constant, determined solely by the geometric and physical properties of the camera and lens system. It is independent of the scene and carries no channel index $i$.
 
 
 ### 6. Final Synthesis to Equation (1)
