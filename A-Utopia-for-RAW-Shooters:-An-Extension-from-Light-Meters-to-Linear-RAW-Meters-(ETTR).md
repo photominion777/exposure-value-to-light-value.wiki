@@ -105,6 +105,23 @@ To bridge this gap, the proposed **Raw Signal Index (RSI)** framework shifts the
 1. **RSI Deviation ($\Delta y_{\text{Display}}$):** A real-time index tracking the distance to the shifted zero point (`+0.00 Stops`).
 2. **Live Clipping (Mpx / %):** A readout showing the exact sensor area currently clipping (e.g., `0.15 Mpx / 0.63%`).
 
+```text
+======================== [ Viewfinder UI Display ] ========================
+
+ User Artistic Override (EC_user) : +1.00 Stops
+ RSI Deviation (delta_y_display)   : +0.00 Stops [ETTR Target]
+
+   -5      -4      -3      -2      -1       0      +1      +2      +3      +4      +5
+---|-------|-------|-------|-------|────────▲────────|-------|-------|-------|-------|---
+
+ [ ERGONOMIC LIVE PIXEL CLIPPING METRICS ]
+  └─► Absolute: 16.27 Mpx / 24 Mpx  │  Percentage: 67.79 % of Sensor Area
+
+ 🚨 CRITICAL HARDWARE CLIPPING: Exceeds sensor capacity by 1.00 f-stops.
+===========================================================================
+
+```
+
 This data stream simplifies the exposure workflow into four steps:
 1. **Evaluation:** Set $EC_{\text{user}} = 0$ for an unbiased baseline, then check the clipping numbers to see if the data loss is relevant.
 2. **Artistic Bias:** Dial in creative intent via the Artistic Bias (EC), which shifts the zero point.
