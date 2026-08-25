@@ -125,7 +125,7 @@ This data stream simplifies the exposure workflow into four steps:
                                    v  [Step 2: Creative Intent]
                      +---------------------------+
 
-                     |   Artistic Bias (EC)      |  <- Dial in compensation.
+                     |   Artistic Bias (EC_user)      |  <- Dial in compensation.
                      +---------------------------+     This shifts the zero point!
                                    |
                                    v  [Step 3: Latency-Free Tuning]
