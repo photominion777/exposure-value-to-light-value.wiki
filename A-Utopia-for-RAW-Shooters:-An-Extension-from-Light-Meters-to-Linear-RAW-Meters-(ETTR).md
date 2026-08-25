@@ -102,8 +102,8 @@ For instance, if the user dials in $\(EC_{\text{user}} = +1.5\)$, the meter will
 Traditional in-camera light meters ignore sensor clipping limits, forcing photographers to monitor JPEG-based live-view histograms.
 
 To bridge this gap, the proposed **Raw Signal Index (RSI)** framework shifts the metering metric to the RAW level, inherently factoring in sensor-gain (ISO) and hardware saturation ceilings. The framework tracks the active sensor state via two metrics within the viewfinder:
-1. **The RSI Deviation Value ($\Delta y_{\text{Display}}$):** A real-time index tracking the distance to the shifted zero point (`+0.00 Stops`).
-2. **The Live Clipping Quantifier (Mpx / %):** A readout showing the exact sensor area currently clipping (e.g., `0.15 Mpx / 0.63%`).
+1. **RSI Deviation ($\Delta y_{\text{Display}}$):** A real-time index tracking the distance to the shifted zero point (`+0.00 Stops`).
+2. **Live Clipping Quantifier (Mpx / %):** A readout showing the exact sensor area currently clipping (e.g., `0.15 Mpx / 0.63%`).
 
 This data stream simplifies the exposure workflow into four steps:
 * **Evaluation:** Set $EC_{\text{user}} = 0$ for an unbiased baseline, then check the clipping numbers to see if the data loss is relevant.
