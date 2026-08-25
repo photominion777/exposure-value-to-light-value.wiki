@@ -106,10 +106,10 @@ To bridge this gap, the proposed **Raw Signal Index (RSI)** framework shifts the
 2. **Live Clipping (Mpx / %):** A readout showing the exact sensor area currently clipping (e.g., `0.15 Mpx / 0.63%`).
 
 This data stream simplifies the exposure workflow into four steps:
-* **Evaluation:** Set $EC_{\text{user}} = 0$ for an unbiased baseline, then check the clipping numbers to see if the data loss is relevant.
-* **Artistic Bias:** Dial in creative intent via the Artistic Bias (EC), which shifts the zero point.
-* **Tuning:** Adjust camera parameters (Aperture, Shutter, ISO) until the viewfinder reads `+0.00 Stops`.
-* **Capture:** Record the image.
+**1. Evaluation:** Set $EC_{\text{user}} = 0$ for an unbiased baseline, then check the clipping numbers to see if the data loss is relevant.
+**2. Artistic Bias:** Dial in creative intent via the Artistic Bias (EC), which shifts the zero point.
+**3. Tuning:** Adjust camera parameters (Aperture, Shutter, ISO) until the viewfinder reads `+0.00 Stops`.
+**4. Capture:** Record the image.
 
                +---------------------------------------+
 
