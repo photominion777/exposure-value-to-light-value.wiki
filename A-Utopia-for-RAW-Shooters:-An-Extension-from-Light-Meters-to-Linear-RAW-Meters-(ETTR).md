@@ -111,6 +111,35 @@ This data stream simplifies the exposure workflow into four steps:
 * **Tuning:** Adjust camera parameters (Aperture, Shutter, ISO) until the viewfinder reads `+0.00 Stops`.
 * **Capture:** Record the image.
 
+               +---------------------------------------+
+
+               |          THE RSI SHOOTING LOOP        |
+               +---------------------------------------+
+                                   |
+                                   v  [Step 1: Baseline Evaluation]
+                     +---------------------------+
+
+                     |       Live Clipping       |  <- Check Mpx / % at EC_user = 0
+                     +---------------------------+     to see if data loss is relevant.
+                                   |
+                                   v  [Step 2: Creative Intent]
+                     +---------------------------+
+
+                     |   Artistic Bias (EC)      |  <- Dial in compensation.
+                     +---------------------------+     This shifts the zero point!
+                                   |
+                                   v  [Step 3: Latency-Free Tuning]
+                     +---------------------------+
+
+                     |   Camera Parameters       |  <- Adjust Aperture / Shutter / ISO
+                     +---------------------------+     until Viewfinder reads +0.00 Stops.
+                                   |
+                                   v  [Step 4: The Shot]
+                     +---------------------------+
+
+                     |        Image Capture      |  <- Record the perfect RAW file.
+                     +---------------------------+
+
 **Note on Simulator Visualization:** The histogram in the colab simulation serves a strictly educational and didactic purpose. For an actual in-camera hardware deployment, this graphical rendering is omitted, as the two numerical viewfinder metrics (RSI Deviation and Live Clipping) fully cover real-time monitoring demands with a fraction of the computational load.
 
 ## Interacting with the Framework (Live Simulation)
@@ -128,35 +157,7 @@ To witness this mathematical framework in action, you can run the interactive **
 
 ---
 
-## Technical Appendix: In-Camera Visual Dashboard (The Dual-Feedback Mechanism)
-
-A native RAW-metering camera ecosystem requires two completely decoupled visual feedback channels working in parallel: an un-manipulated **Linear RAW Histogram** to evaluate physical data distribution, and a tactical **Viewfinder Scale** $\(\Delta y_{\text{Display}}\)$ for rapid, intuitive exposure adjustments.
-
-```text
-               +---------------------------------------+
-
-               |         THE IN-CAMERA DASHBOARD       |
-               +---------------------------------------+
-                                   |
-     [Channel A: Hardware State]   |   [Channel B: Operational State]
-                                   v
-                     +---------------------------+
-
-                     |    Linear RAW Histogram   |  <- Shows absolute physical
-                     +---------------------------+     clipping boundaries.
-                                   |
-                                   v (Photographer defines creative limits)
-                     +---------------------------+
-
-                     |   Artistic Bias (EC_user) |  <- Sets the exposure target.
-                     +---------------------------+
-                                   |
-                                   v (Offsets the meter's zero-point)
-                     +---------------------------+
-
-                     |  Viewfinder Meter (Δ y)   |  <- Simple needle for rapid
-                     +---------------------------+     tactical balancing.
-```
+## Technical Appendix:
 
 ### Mathematical Scene Generation
 Because the software simulator runs without real sensor hardware, the live histogram does not capture an actual photo. Instead, it generates a synthetic image signal based on a multi-peak **Gaussian Mixture Model (GMM)**. 
@@ -170,14 +171,6 @@ The scene variance is tied to the peak, where $\sigma = 0.22 \cdot Y_{\text{peak
 *   **Main Peak (0.8 $Y_{\text{peak}}$):** Represents critical mid-tones (e.g., skin/foliage) with 0.6 amplitude [1].
 *   **Low-End Tail (0.3 $Y_{\text{peak}}$):** Represents shadows/noise, widened to $1.6\sigma$ with 0.5 amplitude [1].
 *   **Specular Peak (0.95 $Y_{\text{peak}}$):** Represents the brightest elements. The profile is adjusted to $0.4\sigma$ for a natural look, with 0.35 amplitude.
-
-### The Decoupling of Sensor Physics and Operational UI
-A critical concept illustrated by this dual-channel dashboard is the behavioral divergence between the histogram and the viewfinder needle when manipulating the **Artistic Bias ($EC_{\text{user}}$)**:
-
-1. **The Histogram is STATIC:** Changing the Artistic Bias slider changes neither the physical light hitting the sensor nor the ISO gain. Therefore, the underlying physical signal distribution and the hard red line representing the **Hardware Wall ($Y_{\text{sat}}$)** remain entirely unmoved. The histogram strictly displays unvarnished hardware facts.
-2. **The Viewfinder Meter is DYNAMIC:** Adjusting $EC_{\text{user}}$ updates Equation (6), artificially re-biasing the viewfinder scale indicator ($\Delta y_{\text{Display}}$). 
-
-This workflow perfectly resolves the classic ETTR dilemma: The histogram visually alerts the photographer to exactly *how many* pixels will be destroyed (turning red past the Hardware Wall), while the adjusted viewfinder needle allows them to execute that creative decision smoothly and maintain a traditional shooting workflow without having to constantly analyze complex data graphs on the fly.
 
 ---
 
